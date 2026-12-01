@@ -7,29 +7,29 @@
   <meta name="description" content="Курс по нейросетям от проекта «ИИ просто».">
   <meta name="theme-color" content="#F8F7F3">
   <link rel="icon" href="assets/img/logo-mark.svg" type="image/svg+xml">
-  <link rel="stylesheet" href="assets/css/fonts.css?v=3">
-  <link rel="stylesheet" href="assets/css/styles.css?v=3">
+  <link rel="stylesheet" href="assets/css/fonts.css?v=6">
+  <link rel="stylesheet" href="assets/css/styles.css?v=6">
   <style>
     .cp { padding: 40px 0 112px }
-    .cp__back { display: inline-flex; gap: 8px; align-items: center; color: var(--gray-ink); text-decoration: none; font-size: 16px; margin-bottom: 40px }
+    .cp__back { display: inline-flex; gap: 8px; align-items: center; color: var(--muted); text-decoration: none; font-size: 16px; margin-bottom: 40px }
     .cp__back:hover { color: var(--graphite) }
     .cp__grid { display: grid; grid-template-columns: repeat(12, 1fr); gap: var(--gut); align-items: start }
     .cp__main { grid-column: 1 / span 7 }
     .cp__side { grid-column: 9 / span 4; position: sticky; top: 100px; display: flex; flex-direction: column; gap: 22px }
     .cp__side .cover { aspect-ratio: 4/3 }
-    .cp__kind { font-size: 15px; color: var(--gray-ink); margin-bottom: 18px }
-    .cp h1 { font-size: clamp(40px, 5vw, 72px); font-weight: 800; letter-spacing: -.05em; line-height: 1 }
-    .cp__lead { font-size: 21px; margin-top: 24px; max-width: 32em }
-    .cp h2 { font-size: 28px; letter-spacing: -.035em; margin: 64px 0 8px }
-    .cp__learn li { display: grid; grid-template-columns: 48px 1fr; padding: 18px 0; border-bottom: 1px solid var(--border); font-size: 18px }
+    .cp__kind { font-size: 10.5px; font-weight: 600; letter-spacing: .24em; text-transform: uppercase; color: var(--muted); margin-bottom: 18px }
+    .cp h1 { font: 400 clamp(40px, 4.6vw, 64px)/1.04 var(--serif); letter-spacing: -.01em }
+    .cp__lead { font-size: 16px; line-height: 1.75; margin-top: 22px; max-width: 32em }
+    .cp h2 { font: 400 30px/1.1 var(--serif); margin: 64px 0 12px }
+    .cp__learn li { display: grid; grid-template-columns: 44px 1fr; padding: 16px 0; border-bottom: 1px solid var(--line); font-size: 15px }
     .cp__learn li:first-child { border-top: 1px solid var(--graphite) }
     .cp__learn span { font: italic 500 26px/1 'Cormorant Garamond', Georgia, serif; color: var(--taupe-ink) }
     .cp__facts { display: grid; gap: 0; border-top: 1px solid var(--graphite) }
-    .cp__facts div { display: flex; justify-content: space-between; gap: 16px; padding: 14px 0; border-bottom: 1px solid var(--border); font-size: 16px }
-    .cp__facts dt { color: var(--gray-ink) }
+    .cp__facts div { display: flex; justify-content: space-between; gap: 16px; padding: 12px 0; border-bottom: 1px solid var(--line); font-size: 13.5px }
+    .cp__facts dt { color: var(--muted) }
     .cp__facts dd { text-align: right; font-weight: 500 }
-    .cp__side .price { font-size: 40px }
-    .cp__note { font-size: 14px; color: var(--gray-ink) }
+    .cp__side .price { font: 400 40px/1 var(--serif) }
+    .cp__note { font-size: 14px; color: var(--muted) }
     .cp__more { display: grid; grid-template-columns: 1fr 1fr; gap: var(--gut); margin-top: 24px }
     .cp__empty { padding: 96px 0; max-width: 640px }
     @media (max-width: 900px) { .cp__main, .cp__side { grid-column: 1 / -1 } .cp__side { position: static; margin-top: 40px } }
@@ -50,7 +50,7 @@
 <footer class="ftr"><div class="wrap ftr__bottom" style="margin-top:0;border:0">© <span class="js-year"></span> ИИ просто. <a href="privacy.html">Политика конфиденциальности</a>, <a href="oferta.html">оферта</a></div></footer>
 
 <script src="assets/js/lucide.min.js"></script>
-<script src="assets/js/data.js?v=3"></script>
+<script src="assets/js/data.js?v=6"></script>
 <script>
 (function () {
   const S = window.SITE, root = document.getElementById('cp');
@@ -77,14 +77,15 @@
           <ol class="cp__learn">${c.learn.map((l, i) => `<li><span>${i + 1}</span>${esc(l)}</li>`).join('')}</ol>
           <h2>Программа по урокам</h2>
           <p style="color:var(--gray-ink)">Подробную программу мы опубликуем здесь перед стартом продаж.</p>
-          ${more.length ? `<h2>Посмотрите также</h2><div class="cp__more">${more.map(o => `<a class="prod" href="course.html?id=${encodeURIComponent(o.id)}"><div class="cover tone-${(o.cover && o.cover.tone) || 'paper'}" style="aspect-ratio:16/10"><div class="cover__top"><span>${esc(S.KIND_LABEL[o.kind] || '')}</span><span>${esc(o.topic || '')}</span></div><p class="cover__title">${esc(o.title)}</p></div><div class="prod__foot"><span class="price">${rub(o.price)}</span><span class="prod__go">Смотреть курс <i data-lucide="arrow-right"></i></span></div></a>`).join('')}</div>` : ''}
+          ${more.length ? `<h2>Посмотрите также</h2><div class="cp__more">${more.map(o => `<a class="prod" href="course.html?id=${encodeURIComponent(o.id)}"><div class="cover tone-${(o.cover && o.cover.tone) || 'paper'}${o.photo ? ' has-photo' : ''}" style="aspect-ratio:16/10">${o.photo ? `<img src="${esc(o.photo)}" alt="" loading="lazy">` : ''}<div class="cover__top"><span>${esc(S.KIND_LABEL[o.kind] || '')}</span><span>${esc(o.topic || '')}</span></div><p class="cover__title">${esc(o.title)}</p></div><div class="prod__foot"><span class="price">${rub(o.price)}</span><span class="prod__go">Смотреть курс <i data-lucide="arrow-right"></i></span></div></a>`).join('')}</div>` : ''}
         </div>
         <aside class="cp__side" aria-label="Запись на курс">
-          <div class="cover tone-${tone}"><div class="cover__top"><span>${esc(S.KIND_LABEL[c.kind] || '')}</span><span>${esc(c.topic || '')}</span></div><p class="cover__title">${esc(c.title)}</p></div>
+          <div class="cover tone-${tone}${c.photo ? ' has-photo' : ''}">${c.photo ? `<img src="${esc(c.photo)}" alt="">` : ''}<div class="cover__top"><span>${esc(S.KIND_LABEL[c.kind] || '')}</span><span>${esc(c.topic || '')}</span></div><p class="cover__title">${esc(c.title)}</p></div>
           <span class="price">${c.priceFrom ? '<small>от </small>' : ''}${rub(c.price)}</span>
           <dl class="cp__facts">${facts.map(([k, v]) => `<div><dt>${k}</dt><dd>${esc(v)}</dd></div>`).join('')}</dl>
-          <a class="btn btn--dark" href="${esc(c.checkoutUrl || S.CONTACTS.order)}" target="_blank" rel="noopener">Оставить заявку</a>
-          <p class="cp__note">Мы напишем вам в мессенджер и расскажем, как начать. Оплату онлайн подключим позже.</p>
+          <a class="btn btn--dark" href="${esc(c.checkoutUrl || S.CONTACTS.bot + '?start=c_' + encodeURIComponent(c.id))}" target="_blank" rel="noopener">Купить в Telegram</a>
+          <a class="btn btn--line" href="${esc(S.CONTACTS.order)}" target="_blank" rel="noopener">Задать вопрос</a>
+          <p class="cp__note">Курс откроется в нашем Telegram-боте @ii_prostoBot. Оплата картой через ЮMoney, материалы бот пришлёт сразу после оплаты.</p>
         </aside>
       </div>`;
   }

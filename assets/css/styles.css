@@ -159,6 +159,15 @@ svg.lucide { width: 1em; height: 1em; stroke-width: 1.5; flex: none }
 .prod--feature .cover__title { font-size: clamp(42px, 4.3vw, 64px) }
 .cover__badge { position: absolute; left: 26px; top: 50%; transform: translateY(-50%); font-size: 9.5px; font-weight: 600; letter-spacing: .2em; text-transform: uppercase; padding: 8px 11px; background: var(--ivory); color: var(--ink) }
 .cover__rule { height: 1px; background: currentColor; opacity: .3; margin-top: 12px }
+/* Обложка с фото: снимок на всю площадь, сверху и снизу мягкое затемнение под текст */
+.cover.has-photo { color: var(--ivory); background: var(--ink); box-shadow: none }
+.cover.has-photo > img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; transition: transform 1.4s var(--ease) }
+.cover.has-photo::after { content: ""; position: absolute; inset: 0; background: linear-gradient(180deg, rgba(30, 30, 28, .45) 0%, rgba(30, 30, 28, 0) 26%, rgba(30, 30, 28, 0) 42%, rgba(30, 30, 28, .78) 100%) }
+.cover.has-photo > div, .cover.has-photo > span { position: relative; z-index: 1 }
+.cover.has-photo .cover__title { color: var(--ivory); font: italic 400 clamp(24px, 2.1vw, 32px)/1.06 var(--serif) }
+.prod--feature .cover.has-photo .cover__title { font-size: clamp(44px, 4.4vw, 66px) }
+.cover.has-photo .cover__badge { position: absolute; z-index: 1; top: 56px; transform: none }
+.prod:hover .cover.has-photo > img { transform: scale(1.04) }
 .tone-graphite { background: var(--ink); color: var(--ivory) }
 .tone-graphite .cover__title { font-style: italic; color: var(--ivory) }
 .tone-taupe { background: var(--taupe); color: var(--ink) }

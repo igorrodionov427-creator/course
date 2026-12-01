@@ -76,7 +76,8 @@
     shelf.innerHTML = S.COURSES.map(c => {
       const size = (c.cover && c.cover.size) || 'std', tone = (c.cover && c.cover.tone) || 'paper';
       return `<a class="prod prod--${size}" data-kind="${c.kind}" href="course.html?id=${encodeURIComponent(c.id)}">
-        <div class="cover tone-${tone}">
+        <div class="cover tone-${tone}${c.photo ? ' has-photo' : ''}">
+          ${c.photo ? `<img src="${esc(c.photo)}" alt="" loading="lazy" decoding="async">` : ''}
           <div class="cover__top"><span>${esc(S.KIND_LABEL[c.kind] || '')}</span><span>${esc(c.topic || '')}</span></div>
           ${c.badge && size === 'feature' ? `<span class="cover__badge">${esc(c.badge)}</span>` : ''}
           <div><p class="cover__title">${esc(c.title)}</p><div class="cover__rule"></div></div>
@@ -106,7 +107,7 @@
     $('#bundle').innerHTML = `<h3>${esc(B.title)}</h3><p>${esc(B.text)}</p>
       <p class="deal__list">${inc.map(c => esc(c.title)).join(', ')}</p>
       <div class="deal__foot"><span class="price">${rub(B.price)}${sum > B.price ? `<span class="old">${rub(sum)}</span>` : ''}</span>
-      <a class="btn btn--dark" href="${esc(buy(B))}" target="_blank" rel="noopener">Оставить заявку</a></div>`;
+      <a class="btn btn--dark" href="${esc(buy(B))}" target="_blank" rel="noopener">Купить в Telegram</a></div>`;
     const P = S.PERSONAL;
     $('#personal').innerHTML = `<h3>${esc(P.title)}</h3><p>${esc(P.text)}</p>
       <div class="deal__foot"><span class="price">${rub(P.price)} <small>${esc(P.unit)}</small></span>

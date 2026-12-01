@@ -11,16 +11,19 @@
    kind  — тип продукта: 'course' курс, 'mini' мини-курс,
            'intensive' интенсив, 'master' мастер-класс
    topic — тема, печатается на обложке
+   photo — фото на обложке (assets/img/courses/...); без фото обложка будет текстовой
    cover — оформление обложки: tone 'graphite' | 'taupe' | 'cream' | 'paper',
            size 'feature' (большая, одна на каталог) | 'wide' | 'std'
 
-   Оплаты пока нет: кнопки ведут на заявку (CONTACTS.order).
-   Когда подключите оплату, впишите ссылку в checkoutUrl продукта.
+   Покупка идёт через Telegram-бота (CONTACTS.bot): кнопка на странице курса
+   открывает этот курс в боте. Оплата ЮMoney внутри бота.
+   checkoutUrl продукта, если задан, заменяет ссылку на бота.
    ===================================================================== */
 
 window.SITE = {
   CONTACTS: {
-    order: 'https://t.me/your_username',      // TODO: ваш Telegram для заявок
+    bot: 'https://t.me/ii_prostoBot',         // бот продаж: курс открывается по ?start=c_<id курса>
+    order: 'https://t.me/rydr3',              // личные вопросы и запись на личный урок
     telegram: 'https://t.me/your_channel',    // TODO: канал
     vk: 'https://vk.com/your_page',           // TODO
     tiktok: 'https://www.tiktok.com/@prosto_ai',
@@ -39,6 +42,7 @@ window.SITE = {
   COURSES: [
     {
       id: 'neuro-start', kind: 'course', topic: 'Основы',
+      photo: 'assets/img/courses/neuro-start.webp',
       cover: { tone: 'graphite', size: 'feature' },
       badge: 'Начните отсюда',
       title: 'Нейросети с нуля',
@@ -53,6 +57,7 @@ window.SITE = {
     },
     {
       id: 'chat-assistants', kind: 'course', topic: 'ChatGPT',
+      photo: 'assets/img/courses/chat-assistants.webp',
       cover: { tone: 'paper', size: 'std' },
       title: 'ChatGPT для жизни и работы',
       short: 'Учитесь формулировать запросы так, чтобы ChatGPT, GigaChat и Алиса понимали вас с первого раза.',
@@ -66,6 +71,7 @@ window.SITE = {
     },
     {
       id: 'everyday-mini', kind: 'mini', topic: 'Повседневная жизнь',
+      photo: 'assets/img/courses/everyday-mini.webp',
       cover: { tone: 'cream', size: 'wide' },
       title: 'ИИ на каждый день',
       short: 'Меню, квитанции, поездки, подарки. Пять коротких уроков для домашних дел.',
@@ -79,6 +85,7 @@ window.SITE = {
     },
     {
       id: 'images', kind: 'course', topic: 'Изображения',
+      photo: 'assets/img/courses/images.webp',
       cover: { tone: 'taupe', size: 'std' },
       title: 'Генерация изображений',
       short: 'Открытки, обложки и иллюстрации по описанию. Плюс реставрация старых семейных фото.',
@@ -92,6 +99,7 @@ window.SITE = {
     },
     {
       id: 'business-intensive', kind: 'intensive', topic: 'Бизнес',
+      photo: 'assets/img/courses/business-intensive.webp',
       cover: { tone: 'graphite', size: 'wide' },
       title: 'Нейросети для бизнеса',
       short: 'Три вечера в прямом эфире. Вы приходите со своими задачами и уходите с готовыми текстами, ответами клиентам и контент-планом.',
@@ -105,6 +113,7 @@ window.SITE = {
     },
     {
       id: 'video', kind: 'course', topic: 'Видео',
+      photo: 'assets/img/courses/video.webp',
       cover: { tone: 'paper', size: 'std' },
       title: 'Видео с помощью ИИ',
       short: 'Поздравления и ролики для соцсетей из текста и фотографий. Озвучка без студии.',
@@ -118,6 +127,7 @@ window.SITE = {
     },
     {
       id: 'chatgpt-weekend', kind: 'mini', topic: 'ChatGPT',
+      photo: 'assets/img/courses/chatgpt-weekend.webp',
       cover: { tone: 'taupe', size: 'std' },
       title: 'ChatGPT за выходные',
       short: 'Суббота и воскресенье, по часу в день. К понедельнику вы пишете запросы сами.',
@@ -131,6 +141,7 @@ window.SITE = {
     },
     {
       id: 'master-postcard', kind: 'master', topic: 'Творчество',
+      photo: 'assets/img/courses/master-postcard.webp',
       cover: { tone: 'cream', size: 'wide' },
       title: 'Открытка и стихи к празднику',
       short: 'Один вечер, один результат: вы делаете открытку и поздравление для близкого человека.',
@@ -144,6 +155,7 @@ window.SITE = {
     },
     {
       id: 'advanced', kind: 'course', topic: 'Продвинутым',
+      photo: 'assets/img/courses/advanced.webp',
       cover: { tone: 'graphite', size: 'wide' },
       title: 'Сайты, боты и агенты без программиста',
       short: 'Вы описываете задачу словами, а нейросеть пишет код. Делаем сайт-визитку, Telegram-бота и простую автоматизацию.',
@@ -162,7 +174,7 @@ window.SITE = {
     text: 'Пять больших курсов, все шпаргалки и обновления уроков.',
     includes: ['neuro-start', 'chat-assistants', 'images', 'video', 'advanced'],
     price: 16990,
-    checkoutUrl: null,
+    checkoutUrl: 'https://t.me/ii_prostoBot?start=bundle',
   },
 
   PERSONAL: {
@@ -170,7 +182,7 @@ window.SITE = {
     text: 'Час по видеосвязи с преподавателем. Разбираем ваши задачи на вашем телефоне или компьютере.',
     price: 2500,
     unit: 'за час',
-    checkoutUrl: null,
+    checkoutUrl: 'https://t.me/rydr3',
   },
 
   /* Примеры задач для блока «ИИ уже может больше». ask — что пишет человек, answer — что отвечает нейросеть */
@@ -210,6 +222,6 @@ window.SITE = {
     { q: 'Можно ли учиться с телефона?', a: 'Да. Уроки открываются на телефоне. Для таблиц и сайтов удобнее компьютер.' },
     { q: 'Сколько времени занимает обучение?', a: 'Урок длится от 15 до 30 минут. Доступ не сгорает, вы учитесь в своём темпе.' },
     { q: 'Что делать, если что-то непонятно?', a: 'Напишите нам в Telegram, мы ответим. Если нужно разобраться вместе, запишитесь на личный урок.' },
-    { q: 'Как получить доступ к курсу?', a: 'Оставьте заявку на странице курса, мы напишем вам в мессенджер. Оплата онлайн с мгновенным доступом появится позже.' },
+    { q: 'Как получить доступ к курсу?', a: 'Нажмите «Купить в Telegram» на странице курса. Откроется наш бот: оплатите картой, и он сразу пришлёт материалы.' },
   ],
 };
