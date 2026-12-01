@@ -1,4 +1,4 @@
-/* ИИ просто: отрисовка курсов, фильтр, FAQ, анимации. Данные в data.js */
+/* ИИ просто: каталог, примеры, FAQ, анимации. Все данные в data.js */
 (function () {
   const S = window.SITE;
   const $ = (s, r = document) => r.querySelector(s);
@@ -6,109 +6,131 @@
   const esc = s => String(s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
   const rub = n => n.toLocaleString('ru-RU').replace(/ /g, ' ') + ' ₽';
   const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
-  window.SITE_UTIL = { esc, rub };
+  const buy = x => x.checkoutUrl || S.CONTACTS.order;
 
-  // Ссылки на контакты
+  // Контакты
   $$('[data-contact]').forEach(a => {
     const k = a.dataset.contact, v = S.CONTACTS[k];
     if (!v) { a.remove(); return; }
     if (k === 'email') { a.href = 'mailto:' + v; a.textContent = v; }
     else { a.href = v; a.target = '_blank'; a.rel = 'noopener'; }
   });
-  const y = $('.js-year'); if (y) y.textContent = new Date().getFullYear();
+  $$('.js-year').forEach(y => y.textContent = new Date().getFullYear());
 
-  // Шапка: тень при прокрутке (через наблюдатель, без scroll-слушателя)
+  // Шапка
   const hdr = $('.hdr');
-  const sentinel = document.createElement('div'); sentinel.style.cssText = 'position:absolute;top:0;height:8px;width:1px';
-  document.body.prepend(sentinel);
-  new IntersectionObserver(([e]) => hdr.classList.toggle('scrolled', !e.isIntersecting)).observe(sentinel);
+  const top = document.createElement('div'); top.style.cssText = 'position:absolute;top:0;left:0;width:1px;height:6px';
+  document.body.prepend(top);
+  new IntersectionObserver(([e]) => hdr.classList.toggle('scrolled', !e.isIntersecting)).observe(top);
 
   // Мобильное меню
   const burger = $('.burger'), mnav = $('#mnav');
-  if (burger) {
-    burger.addEventListener('click', () => {
-      const open = mnav.hidden; mnav.hidden = !open; burger.setAttribute('aria-expanded', open);
-      burger.innerHTML = `<i data-lucide="${open ? 'x' : 'menu'}"></i>`; lucide.createIcons();
+  const setMenu = open => { mnav.hidden = !open; burger.setAttribute('aria-expanded', open); burger.setAttribute('aria-label', open ? 'Закрыть меню' : 'Открыть меню'); };
+  burger.addEventListener('click', () => setMenu(mnav.hidden));
+  $$('a', mnav).forEach(a => a.addEventListener('click', () => setMenu(false)));
+
+  // Примеры задач (вкладки)
+  const tabs = $('.can__tabs'), panel = $('.can__panel');
+  if (tabs) {
+    tabs.innerHTML = S.EXAMPLES.map((e, i) => `<button class="can__tab" role="tab" id="ex-${i}" aria-selected="${i === 0}" data-i="${i}"><small>${String(i + 1).padStart(2, '0')}</small>${esc(e.tab)}</button>`).join('');
+    const show = (i, anim) => {
+      const e = S.EXAMPLES[i];
+      const fill = () => { $('.can__ask', panel).textContent = e.ask; $('.can__answer', panel).textContent = e.answer; panel.setAttribute('aria-labelledby', 'ex-' + i); panel.classList.remove('fade'); };
+      if (anim && !reduce) { panel.classList.add('fade'); setTimeout(fill, 220); } else fill();
+      $$('.can__tab', tabs).forEach(t => t.setAttribute('aria-selected', t.dataset.i == i));
+    };
+    tabs.addEventListener('click', ev => { const t = ev.target.closest('.can__tab'); if (t) show(+t.dataset.i, true); });
+    tabs.addEventListener('keydown', ev => {
+      if (!['ArrowDown', 'ArrowUp', 'ArrowLeft', 'ArrowRight'].includes(ev.key)) return;
+      ev.preventDefault();
+      const all = $$('.can__tab', tabs), cur = all.findIndex(t => t.getAttribute('aria-selected') === 'true');
+      const n = (cur + (['ArrowDown', 'ArrowRight'].includes(ev.key) ? 1 : -1) + all.length) % all.length;
+      all[n].focus(); show(n, true);
     });
-    $$('a', mnav).forEach(a => a.addEventListener('click', () => { mnav.hidden = true; burger.setAttribute('aria-expanded', false); burger.innerHTML = '<i data-lucide="menu"></i>'; lucide.createIcons(); }));
+    show(0, false);
   }
 
-  // Курсы
-  const grid = $('.cgrid');
-  if (grid) {
-    const buy = c => c.checkoutUrl || S.CONTACTS.order;
-    grid.innerHTML = S.COURSES.map(c => `
-      <article class="course" data-cat="${c.category}">
-        <div class="course__top"><span class="course__ic"><i data-lucide="${c.icon || 'sparkles'}"></i></span>${c.badge ? `<span class="badge">${esc(c.badge)}</span>` : ''}</div>
-        <h3>${esc(c.title)}</h3>
-        <p class="course__short">${esc(c.short)}</p>
-        <dl class="course__meta">
-          <div class="full"><dt>Для кого</dt><dd>${esc(c.forWhom)}</dd></div>
-          <div><dt>Формат</dt><dd>${esc(c.format)}</dd></div>
-          <div><dt>Длительность</dt><dd>${esc(c.duration)}</dd></div>
-        </dl>
-        <ul class="course__learn" aria-label="Чему научитесь">${c.learn.map(l => `<li><i data-lucide="check"></i>${esc(l)}</li>`).join('')}</ul>
-        <div class="course__foot">
-          <span class="price">${c.priceFrom ? '<small>от </small>' : ''}${rub(c.price)}</span>
-          <a class="btn btn--dark btn--sm" href="course.html?id=${encodeURIComponent(c.id)}">Подробнее <i data-lucide="arrow-right"></i></a>
+  // Каталог
+  const shelf = $('.shelf');
+  if (shelf) {
+    shelf.innerHTML = S.COURSES.map(c => {
+      const size = (c.cover && c.cover.size) || 'std', tone = (c.cover && c.cover.tone) || 'paper';
+      return `<a class="prod prod--${size}" data-kind="${c.kind}" href="course.html?id=${encodeURIComponent(c.id)}">
+        <div class="cover tone-${tone}">
+          <div class="cover__top"><span>${esc(S.KIND_LABEL[c.kind] || '')}</span><span>${esc(c.topic || '')}</span></div>
+          ${c.badge && size === 'feature' ? `<span class="cover__badge">${esc(c.badge)}</span>` : ''}
+          <div><p class="cover__title">${esc(c.title)}</p><div class="cover__rule"></div></div>
         </div>
-      </article>`).join('');
+        <div class="prod__info">
+          <h3 class="prod__title">${esc(c.title)}</h3>
+          <p class="prod__short">${esc(c.short)}</p>
+          <p class="prod__meta"><span><i data-lucide="signal"></i>${esc(c.level)}</span><span><i data-lucide="clock-3"></i>${esc(c.duration)}</span></p>
+          <div class="prod__foot"><span class="price">${c.priceFrom ? '<small>от </small>' : ''}${rub(c.price)}</span><span class="prod__go">Смотреть курс <i data-lucide="arrow-right"></i></span></div>
+        </div>
+      </a>`;
+    }).join('');
 
-    const chips = $('.chips');
-    chips.innerHTML = S.CATEGORIES.filter(k => k.id === 'all' || S.COURSES.some(c => c.category === k.id))
-      .map((k, i) => `<button class="chip" role="tab" aria-selected="${i === 0}" data-cat="${k.id}">${esc(k.title)}</button>`).join('');
-    chips.addEventListener('click', e => {
-      const b = e.target.closest('.chip'); if (!b) return;
-      $$('.chip', chips).forEach(x => x.setAttribute('aria-selected', x === b));
-      const cat = b.dataset.cat;
-      $$('.course', grid).forEach(el => el.classList.toggle('hide', cat !== 'all' && el.dataset.cat !== cat));
+    const kinds = $('.kinds');
+    const count = k => k === 'all' ? S.COURSES.length : S.COURSES.filter(c => c.kind === k).length;
+    kinds.innerHTML = S.KINDS.filter(k => count(k.id)).map((k, i) => `<button class="kind" role="tab" aria-selected="${i === 0}" data-kind="${k.id}">${esc(k.title)}<sup>${count(k.id)}</sup></button>`).join('');
+    kinds.addEventListener('click', ev => {
+      const b = ev.target.closest('.kind'); if (!b) return;
+      $$('.kind', kinds).forEach(x => x.setAttribute('aria-selected', x === b));
+      const k = b.dataset.kind;
+      shelf.classList.toggle('filtered', k !== 'all');
+      $$('.prod', shelf).forEach(p => p.classList.toggle('hide', k !== 'all' && p.dataset.kind !== k));
     });
 
     const B = S.BUNDLE, inc = B.includes.map(id => S.COURSES.find(c => c.id === id)).filter(Boolean);
     const sum = inc.reduce((a, c) => a + c.price, 0);
-    $('#bundle').innerHTML = `
-      <h3>${esc(B.title)}</h3><p>${esc(B.text)}</p>
-      <ul>${inc.map(c => `<li>${esc(c.title)}</li>`).join('')}</ul>
-      <div class="course__foot"><span class="price">${rub(B.price)}${sum > B.price ? `<span class="old">${rub(sum)}</span>` : ''}</span>
-      <a class="btn btn--sm" href="${esc(buy(B))}" target="_blank" rel="noopener">Оставить заявку <i data-lucide="arrow-right"></i></a></div>`;
+    $('#bundle').innerHTML = `<h3>${esc(B.title)}</h3><p>${esc(B.text)}</p>
+      <p class="deal__list">${inc.map(c => esc(c.title)).join(', ')}</p>
+      <div class="deal__foot"><span class="price">${rub(B.price)}${sum > B.price ? `<span class="old">${rub(sum)}</span>` : ''}</span>
+      <a class="btn btn--dark" href="${esc(buy(B))}" target="_blank" rel="noopener">Оставить заявку</a></div>`;
     const P = S.PERSONAL;
-    $('#personal').innerHTML = `
-      <span class="course__ic" style="background:rgba(250,249,246,.6)"><i data-lucide="video"></i></span>
-      <h3>${esc(P.title)}</h3><p>${esc(P.text)}</p>
-      <ul>${P.points.map(p => `<li><i data-lucide="check"></i>${esc(p)}</li>`).join('')}</ul>
-      <div class="course__foot"><span class="price">${rub(P.price)} <small>${esc(P.unit)}</small></span>
-      <a class="btn btn--dark btn--sm" href="${esc(buy(P))}" target="_blank" rel="noopener">Записаться</a></div>`;
+    $('#personal').innerHTML = `<h3>${esc(P.title)}</h3><p>${esc(P.text)}</p>
+      <div class="deal__foot"><span class="price">${rub(P.price)} <small>${esc(P.unit)}</small></span>
+      <a class="btn btn--line" href="${esc(buy(P))}" target="_blank" rel="noopener">Записаться на урок</a></div>`;
   }
 
-  // Отзывы: реальные или аккуратные пустые места
-  const rg = $('.rgrid');
-  if (rg) {
-    if (S.REVIEWS.length) {
-      rg.innerHTML = S.REVIEWS.map(r => `<figure class="review"><blockquote>«${esc(r.text)}»</blockquote><figcaption><b>${esc(r.name)}</b>, ${esc(r.role)}</figcaption></figure>`).join('');
-    } else {
-      rg.innerHTML = [0, 1, 2].map(i => `<div class="review review--empty"><i data-lucide="${['quote', 'message-square-text', 'heart'][i]}"></i><b>${i ? 'Здесь будет отзыв' : 'Первые отзывы появятся здесь'}</b><span>${i ? 'Публикуем только с разрешения учеников.' : 'Мы публикуем только настоящие отзывы учеников, без выдуманных историй.'}</span></div>`).join('');
-    }
-  }
+  // Для кого
+  const who = $('.who__list');
+  if (who) who.innerHTML = S.AUDIENCE.map(a => `<li class="rv"><b>${esc(a.who)}</b><p>${esc(a.text)}</p></li>`).join('');
 
-  // FAQ
+  // Отзывы: только настоящие. Пока их нет, показываем честное пустое место
+  const rb = $('.reviews__body');
+  if (rb) rb.innerHTML = S.REVIEWS.length
+    ? S.REVIEWS.map(r => `<figure class="quote rv"><blockquote>«${esc(r.text)}»</blockquote><figcaption>${esc(r.name)}, ${esc(r.role)}</figcaption></figure>`).join('')
+    : `<div class="rv-empty rv"><div class="rv-empty__q" aria-hidden="true">“</div><h3>Здесь появятся отзывы первых учеников</h3><p>Мы публикуем только настоящие отзывы, с именем и разрешением автора. Пройдёте курс? Расскажите, как всё прошло.</p></div>`;
+
+  // Вопросы
   const acc = $('.acc');
-  if (acc) acc.innerHTML = S.FAQ.map(f => `<details class="rv"><summary>${esc(f.q)}<span class="pm" aria-hidden="true"><i data-lucide="plus"></i></span></summary><p class="ans">${esc(f.a)}</p></details>`).join('');
+  if (acc) acc.innerHTML = S.FAQ.map(f => `<details><summary>${esc(f.q)}<span class="pm" aria-hidden="true"></span></summary><p class="ans">${esc(f.a)}</p></details>`).join('');
 
   if (window.lucide) lucide.createIcons();
 
   // Появление при прокрутке
-  const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } }), { rootMargin: '0px 0px -8% 0px' });
-  $$('.rv').forEach((el, i) => { el.style.transitionDelay = (el.closest('.bento,.steps,.age__list,.trust__list,.acc') ? (i % 4) * 70 : 0) + 'ms'; io.observe(el); });
+  const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } }), { rootMargin: '0px 0px -6% 0px' });
+  $$('.rv').forEach(el => {
+    const sib = el.parentElement ? [...el.parentElement.children].filter(x => x.classList.contains('rv')) : [];
+    el.style.transitionDelay = Math.min(sib.indexOf(el), 4) * 80 + 'ms';
+    io.observe(el);
+  });
 
-  // Hero: чат сам «печатает» запрос
-  const me = $('.msg--me'), ai = $('.msg--ai');
-  if (me) {
-    const txt = me.dataset.type;
-    if (reduce) { me.textContent = txt; me.classList.add('done'); ai.classList.add('show'); }
-    else {
-      let n = 0; me.textContent = '';
-      const tick = () => { me.textContent = txt.slice(0, ++n); if (n < txt.length) setTimeout(tick, 38 + Math.random() * 40); else { me.classList.add('done'); setTimeout(() => ai.classList.add('show'), 500); } };
-      setTimeout(tick, 900);
-    }
+  // Ответ в примере на первом экране появляется слово за словом, один раз
+  const ans = $('.sheet__answer');
+  if (ans && !reduce) {
+    ans.innerHTML = ans.textContent.split(' ').map(w => `<span class="w">${esc(w)}</span>`).join(' ');
+    const ws = $$('.w', ans);
+    setTimeout(() => ws.forEach((w, i) => setTimeout(() => w.classList.add('on'), i * 55)), 1100);
+  }
+
+  // Кнопка «Найти свой курс» внизу экрана на телефоне: после первого экрана, кроме каталога и финала
+  const dock = $('.dock');
+  if (dock) {
+    const st = { hero: true, cat: false, fin: false };
+    const upd = () => { const on = !st.hero && !st.cat && !st.fin; dock.classList.toggle('show', on); dock.setAttribute('aria-hidden', !on); dock.tabIndex = on ? 0 : -1; };
+    const watch = (sel, key) => { const el = $(sel); if (el) new IntersectionObserver(([e]) => { st[key] = e.isIntersecting; upd(); }).observe(el); };
+    watch('.hero', 'hero'); watch('.catalog', 'cat'); watch('.final', 'fin');
   }
 })();
