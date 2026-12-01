@@ -85,7 +85,7 @@
         <div class="prod__info">
           <h3 class="prod__title">${esc(c.title)}</h3>
           <p class="prod__short">${esc(c.short)}</p>
-          <p class="prod__meta"><span><i data-lucide="signal"></i>${esc(c.level)}</span><span><i data-lucide="clock-3"></i>${esc(c.duration)}</span></p>
+          <p class="prod__meta"><span><i data-lucide="signal"></i>Сложность: ${esc(c.level)}</span></p>
           <div class="prod__foot"><span class="price">${c.priceFrom ? '<small>от </small>' : ''}${rub(c.price)}</span><span class="prod__go">Смотреть курс <i data-lucide="arrow-right"></i></span></div>
         </div>
       </a>`;
