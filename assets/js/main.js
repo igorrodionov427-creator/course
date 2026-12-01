@@ -23,11 +23,31 @@
   document.body.prepend(top);
   new IntersectionObserver(([e]) => hdr.classList.toggle('scrolled', !e.isIntersecting)).observe(top);
 
-  // Мобильное меню
-  const burger = $('.burger'), mnav = $('#mnav');
-  const setMenu = open => { mnav.hidden = !open; burger.setAttribute('aria-expanded', open); burger.setAttribute('aria-label', open ? 'Закрыть меню' : 'Открыть меню'); };
-  burger.addEventListener('click', () => setMenu(mnav.hidden));
-  $$('a', mnav).forEach(a => a.addEventListener('click', () => setMenu(false)));
+  // Плавная прокрутка, как на pro-style.site
+  let lenis = null;
+  if (window.Lenis && !reduce) {
+    lenis = new Lenis({ lerp: 0.16, smoothWheel: true, wheelMultiplier: 1.15 });
+    const raf = t => { lenis.raf(t); requestAnimationFrame(raf); }; requestAnimationFrame(raf);
+  }
+  document.addEventListener('click', e => {
+    const a = e.target.closest('a[href^="#"]'); if (!a) return;
+    const id = a.getAttribute('href'); if (id === '#') return;
+    const t = id === '#top' ? document.body : document.querySelector(id); if (!t) return;
+    e.preventDefault(); setMenu(false);
+    if (lenis) lenis.scrollTo(t === document.body ? 0 : t, { offset: t === document.body ? 0 : -72, duration: 1.4, easing: x => 1 - Math.pow(1 - x, 4) });
+    else (t === document.body ? window.scrollTo({ top: 0, behavior: 'smooth' }) : t.scrollIntoView({ behavior: 'smooth' }));
+    history.replaceState(null, '', id === '#top' ? location.pathname : id);
+  });
+
+  // Мобильное меню на весь экран
+  const burger = $('.burger');
+  function setMenu(open) {
+    document.body.classList.toggle('nav-open', open);
+    burger.setAttribute('aria-expanded', open); burger.setAttribute('aria-label', open ? 'Закрыть меню' : 'Открыть меню');
+    if (lenis) open ? lenis.stop() : lenis.start();
+  }
+  burger.addEventListener('click', () => setMenu(!document.body.classList.contains('nav-open')));
+  addEventListener('keydown', e => { if (e.key === 'Escape') setMenu(false); });
 
   // Примеры задач (вкладки)
   const tabs = $('.can__tabs'), panel = $('.can__panel');
@@ -105,7 +125,23 @@
 
   // Вопросы
   const acc = $('.acc');
-  if (acc) acc.innerHTML = S.FAQ.map(f => `<details><summary>${esc(f.q)}<span class="pm" aria-hidden="true"></span></summary><p class="ans">${esc(f.a)}</p></details>`).join('');
+  if (acc) {
+    acc.innerHTML = S.FAQ.map(f => `<details><summary>${esc(f.q)}<span class="pm" aria-hidden="true"></span></summary><div class="a"><p class="ans">${esc(f.a)}</p></div></details>`).join('');
+    // Плавное раскрытие, открыт один вопрос за раз
+    const anim = (d, open) => {
+      const body = $('.a', d);
+      if (reduce) { d.open = open; return; }
+      if (open) { d.open = true; const h = body.scrollHeight; body.animate([{ height: '0px', opacity: 0 }, { height: h + 'px', opacity: 1 }], { duration: 560, easing: 'cubic-bezier(.22,.8,.24,1)' }); }
+      else { const h = body.scrollHeight; body.animate([{ height: h + 'px', opacity: 1 }, { height: '0px', opacity: 0 }], { duration: 380, easing: 'ease' }).onfinish = () => { d.open = false; }; }
+    };
+    const all = $$('details', acc);
+    all.forEach(d => $('summary', d).addEventListener('click', e => {
+      e.preventDefault();
+      if (d.open) { anim(d, false); return; }
+      all.forEach(o => { if (o !== d && o.open) anim(o, false); });
+      anim(d, true);
+    }));
+  }
 
   if (window.lucide) lucide.createIcons();
 
@@ -113,7 +149,7 @@
   const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } }), { rootMargin: '0px 0px -6% 0px' });
   $$('.rv').forEach(el => {
     const sib = el.parentElement ? [...el.parentElement.children].filter(x => x.classList.contains('rv')) : [];
-    el.style.transitionDelay = Math.min(sib.indexOf(el), 4) * 80 + 'ms';
+    el.style.setProperty('--d', Math.min(sib.indexOf(el), 4) * 0.08 + 's');
     io.observe(el);
   });
 
