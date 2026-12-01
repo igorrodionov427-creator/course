@@ -13,11 +13,12 @@
   <link rel="icon" href="assets/img/logo-mark.svg" type="image/svg+xml">
   <link rel="preload" href="assets/fonts/Manrope-800-cyrillic.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="assets/fonts/CormorantGaramond-italic-500-cyrillic.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="assets/css/fonts.css?v=6">
-  <link rel="stylesheet" href="assets/css/styles.css?v=6">
+  <link rel="stylesheet" href="assets/css/fonts.css?v=7">
+  <link rel="stylesheet" href="assets/css/styles.css?v=7">
 </head>
 <body>
 <a class="skip" href="#main">Перейти к содержанию</a>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><symbol id="tg-path" viewBox="0 0 24 24"><path d="M11.944 0A12 12 0 0 0 0 12a12 12 0 0 0 12 12 12 12 0 0 0 12-12A12 12 0 0 0 12 0a12 12 0 0 0-.056 0zm4.962 7.224c.1-.002.321.023.465.14a.506.506 0 0 1 .171.325c.016.093.036.306.02.472-.18 1.898-.962 6.502-1.36 8.627-.168.9-.499 1.201-.82 1.23-.696.065-1.225-.46-1.9-.902-1.056-.693-1.653-1.124-2.678-1.8-1.185-.78-.417-1.21.258-1.91.177-.184 3.247-2.977 3.307-3.23.007-.032.014-.15-.056-.212s-.174-.041-.249-.024c-.106.024-1.793 1.14-5.061 3.345-.48.33-.913.49-1.302.48-.428-.008-1.252-.241-1.865-.44-.752-.245-1.349-.374-1.297-.789.027-.216.325-.437.893-.663 3.498-1.524 5.83-2.529 6.998-3.014 3.332-1.386 4.025-1.627 4.476-1.635z"/></symbol></svg>
 
 <header class="hdr" id="top">
   <div class="wrap hdr__in">
@@ -32,14 +33,16 @@
       <a href="#reviews">Отзывы</a>
       <a href="#faq">Вопросы</a>
     </nav>
+    <a class="btn btn--line btn--sm hdr__tg" href="https://t.me/ii_prostoBot" target="_blank" rel="noopener" data-contact="bot"><svg class="tg-ico" viewBox="0 0 24 24" aria-hidden="true"><use href="#tg-path"/></svg>Бот в Telegram</a>
     <a class="btn btn--dark btn--sm hdr__cta" href="#catalog">Найти свой курс</a>
     <button class="burger" type="button" aria-label="Открыть меню" aria-expanded="false" aria-controls="mnav"><span></span><span></span></button>
   </div>
-  <nav class="mnav" id="mnav" aria-label="Мобильное меню">
-    <a href="#catalog">Курсы</a><a href="#how">Как учимся</a><a href="#for-whom">Для кого</a><a href="#reviews">Отзывы</a><a href="#faq">Вопросы</a>
-    <a class="btn btn--dark" href="#catalog">Найти свой курс</a>
-  </nav>
 </header>
+<!-- Меню на телефоне: вне шапки, иначе размытие фона шапки «запирает» его внутри неё -->
+<nav class="mnav" id="mnav" aria-label="Мобильное меню">
+  <a href="#catalog">Курсы</a><a href="#how">Как учимся</a><a href="#for-whom">Для кого</a><a href="#reviews">Отзывы</a><a href="#faq">Вопросы</a>
+  <a class="btn btn--dark mnav__tg" href="https://t.me/ii_prostoBot" target="_blank" rel="noopener" data-contact="bot"><svg class="tg-ico" viewBox="0 0 24 24" aria-hidden="true"><use href="#tg-path"/></svg>Купить курс в Telegram</a>
+</nav>
 
 <main id="main">
 
@@ -244,11 +247,11 @@
   <div class="wrap ftr__bottom"><span>© <span class="js-year"></span> ИИ просто</span></div>
 </footer>
 
-<a class="dock btn btn--dark" href="#catalog" aria-hidden="true" tabindex="-1">Найти свой курс</a>
+<a class="dock" href="https://t.me/ii_prostoBot" target="_blank" rel="noopener" data-contact="bot" aria-label="Открыть бота ИИ просто в Telegram"><svg class="tg-ico" viewBox="0 0 24 24" aria-hidden="true"><use href="#tg-path"/></svg><span>Купить в Telegram</span></a>
 
 <script src="assets/js/lenis.min.js"></script>
 <script src="assets/js/lucide.min.js"></script>
-<script src="assets/js/data.js?v=6"></script>
-<script src="assets/js/main.js?v=6"></script>
+<script src="assets/js/data.js?v=7"></script>
+<script src="assets/js/main.js?v=7"></script>
 </body>
 </html>

@@ -162,11 +162,11 @@
     setTimeout(() => ws.forEach((w, i) => setTimeout(() => w.classList.add('on'), i * 55)), 1100);
   }
 
-  // Кнопка «Найти свой курс» внизу экрана на телефоне: после первого экрана, кроме каталога и финала
+  // Кнопка бота в Telegram в углу экрана: появляется после первого экрана, прячется на финальном блоке
   const dock = $('.dock');
   if (dock) {
     const st = { hero: true, cat: false, fin: false };
-    const upd = () => { const on = !st.hero && !st.cat && !st.fin; dock.classList.toggle('show', on); dock.setAttribute('aria-hidden', !on); dock.tabIndex = on ? 0 : -1; };
+    const upd = () => { const on = !st.hero && !st.fin; dock.classList.toggle('show', on); };
     const watch = (sel, key) => { const el = $(sel); if (el) new IntersectionObserver(([e]) => { st[key] = e.isIntersecting; upd(); }).observe(el); };
     watch('.hero', 'hero'); watch('.catalog', 'cat'); watch('.final', 'fin');
   }
