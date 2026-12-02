@@ -30,19 +30,13 @@
   addEventListener('scroll', onScroll, { passive: true }); onScroll();
 
   // Плавная прокрутка на компьютере
-  let lenis = null;
-  if (window.Lenis && !reduce && !touch) {
-    lenis = new Lenis({ lerp: 0.09, smoothWheel: true });
-    const raf = t => { lenis.raf(t); requestAnimationFrame(raf); }; requestAnimationFrame(raf);
-  }
+  const lenis = window.__lenis || null;
   document.addEventListener('click', e => {
     const a = e.target.closest('a[href^="#"]'); if (!a) return;
     const id = a.getAttribute('href'); if (id === '#') return;
     const t = id === '#top' ? document.body : document.querySelector(id); if (!t) return;
     e.preventDefault(); setMenu(false);
-    const off = id.startsWith('#sec-') ? -170 : -84;
-    if (lenis) lenis.scrollTo(t === document.body ? 0 : t, { offset: t === document.body ? 0 : off, duration: 1.3, easing: x => 1 - Math.pow(1 - x, 4) });
-    else scrollTo({ top: t === document.body ? 0 : t.getBoundingClientRect().top + scrollY + off, behavior: reduce ? 'auto' : 'smooth' });
+    window.smoothTo(t === document.body ? 0 : t, id);
     history.replaceState(null, '', id === '#top' ? location.pathname : id);
   });
 
