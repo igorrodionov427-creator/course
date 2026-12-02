@@ -29,6 +29,7 @@ window.SITE = {
     tiktok: 'https://www.tiktok.com/@ii_na_prostom',
     instagram: 'https://www.instagram.com/ii_prosto.ru/',
     youtube: 'https://www.youtube.com/@ii_na_prostom',
+    dzen: 'https://dzen.ru/ii_na_prostom',
     email: 'igor281210@gmail.com',
     phone: '+79670450339',                    // показывается как +7 967 045-03-39
     whatsapp: 'https://wa.me/79670450339',
