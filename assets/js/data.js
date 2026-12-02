@@ -26,7 +26,9 @@ window.SITE = {
     order: 'https://t.me/rydr3',              // личные вопросы и запись на консультацию
     telegram: '',                             // TODO: ссылка на канал (пусто = ссылка скрыта)
     vk: '',                                   // TODO: ссылка ВКонтакте (пусто = скрыта)
-    tiktok: 'https://www.tiktok.com/@prosto_ai',
+    tiktok: 'https://www.tiktok.com/@ii_na_prostom',
+    instagram: 'https://www.instagram.com/ii_prosto.ru/',
+    youtube: 'https://www.youtube.com/@ii_na_prostom',
     email: 'igor281210@gmail.com',
     phone: '+79670450339',                    // показывается как +7 967 045-03-39
     whatsapp: 'https://wa.me/79670450339',
