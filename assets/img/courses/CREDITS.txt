@@ -8,3 +8,11 @@ video.webp  https://unsplash.com/photos/LX3YF0Rv524
 chatgpt-weekend.webp  https://unsplash.com/photos/It0DCaCBr40
 master-postcard.webp  https://unsplash.com/photos/kP41w58V4jw
 advanced.webp  https://unsplash.com/photos/4hbJ-eymZ1o
+work.webp  https://unsplash.com/photos/SiH3O_24a0M
+bloggers.webp  https://unsplash.com/photos/LYn1Dyqqukc
+photoshoot.webp  https://unsplash.com/photos/LCcFI_26diA
+presentations.webp  https://unsplash.com/photos/gVpXbCGG6jI
+voice.webp  https://unsplash.com/photos/BjhUu6BpUZA
+prompts.webp  https://unsplash.com/photos/wLqA-YZBDsY
+agents.webp  https://unsplash.com/photos/j4uuKnN43_M
+automation.webp  https://unsplash.com/photos/kBtuVD25HAA

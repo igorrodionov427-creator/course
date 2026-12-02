@@ -6,6 +6,9 @@
   const esc = s => String(s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
   const rub = n => n.toLocaleString('ru-RU').replace(/ /g, ' ') + ' ₽';
   const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  // Телефон и планшет: без анимаций появления. Компьютер: плавная прокрутка колёсиком
+  const touch = matchMedia('(hover: none), (pointer: coarse), (max-width: 900px)').matches;
+  if (touch) document.documentElement.classList.add('no-anim');
   const buy = x => x.checkoutUrl || S.CONTACTS.order;
 
   // Контакты
@@ -25,8 +28,8 @@
 
   // Плавная прокрутка, как на pro-style.site
   let lenis = null;
-  if (window.Lenis && !reduce) {
-    lenis = new Lenis({ lerp: 0.16, smoothWheel: true, wheelMultiplier: 1.15 });
+  if (window.Lenis && !reduce && !touch) {
+    lenis = new Lenis({ lerp: 0.085, smoothWheel: true, wheelMultiplier: 1, touchMultiplier: 1 });
     const raf = t => { lenis.raf(t); requestAnimationFrame(raf); }; requestAnimationFrame(raf);
   }
   document.addEventListener('click', e => {
@@ -111,8 +114,16 @@
     const P = S.PERSONAL;
     $('#personal').innerHTML = `<h3>${esc(P.title)}</h3><p>${esc(P.text)}</p>
       <div class="deal__foot"><span class="price">${rub(P.price)} <small>${esc(P.unit)}</small></span>
-      <a class="btn btn--line" href="${esc(buy(P))}" target="_blank" rel="noopener">Записаться на урок</a></div>`;
+      <a class="btn btn--line" href="${esc(buy(P))}" target="_blank" rel="noopener">Записаться на консультацию</a></div>`;
   }
+
+  // Что умеет ИИ
+  const sk = $('.skills__list');
+  if (sk && S.SKILLS) sk.innerHTML = S.SKILLS.map((g, i) => `<li class="sk rv">
+      <span class="sk__n">${String(i + 1).padStart(2, '0')}</span>
+      <h3 class="sk__t">${esc(g.title)}</h3>
+      <ul class="sk__items">${g.items.map(x => `<li>${esc(x)}</li>`).join('')}</ul>
+    </li>`).join('');
 
   // Для кого
   const who = $('.who__list');
@@ -123,6 +134,25 @@
   if (rb) rb.innerHTML = S.REVIEWS.length
     ? S.REVIEWS.map(r => `<figure class="quote rv"><blockquote>«${esc(r.text)}»</blockquote><figcaption>${esc(r.name)}, ${esc(r.role)}</figcaption></figure>`).join('')
     : `<div class="rv-empty rv"><div class="rv-empty__q" aria-hidden="true">“</div><h3>Здесь появятся отзывы первых учеников</h3><p>Мы публикуем только настоящие отзывы, с именем и разрешением автора. Пройдёте курс? Расскажите, как всё прошло.</p></div>`;
+
+  // Ролик в блоке работ играет без звука, только когда виден на экране
+  $$('.wk__img--video video').forEach(v => {
+    if (reduce) return;
+    new IntersectionObserver(([en]) => { if (en.isIntersecting) v.play().catch(() => {}); else v.pause(); }, { threshold: .35 }).observe(v);
+  });
+
+  // Крупный просмотр скриншотов в блоке работ (сайты не увеличиваются, они ведут на живой сайт)
+  const lb = $('#lb');
+  if (lb) {
+    const lbImg = $('img', lb);
+    const close = () => { if (lb.hidden) return; lb.classList.remove('on'); setTimeout(() => { lb.hidden = true; lbImg.src = ''; }, 300); if (lenis) lenis.start(); };
+    $$('[data-lb]').forEach(b => b.addEventListener('click', () => {
+      lbImg.src = b.dataset.lb; lbImg.alt = ($('img', b) || {}).alt || '';
+      lb.hidden = false; requestAnimationFrame(() => lb.classList.add('on')); if (lenis) lenis.stop(); $('.lb__x', lb).focus();
+    }));
+    lb.addEventListener('click', close);
+    addEventListener('keydown', e => { if (e.key === 'Escape') close(); });
+  }
 
   // Вопросы
   const acc = $('.acc');
@@ -156,7 +186,7 @@
 
   // Ответ в примере на первом экране появляется слово за словом, один раз
   const ans = $('.sheet__answer');
-  if (ans && !reduce) {
+  if (ans && !reduce && !touch) {
     ans.innerHTML = ans.textContent.split(' ').map(w => `<span class="w">${esc(w)}</span>`).join(' ');
     const ws = $$('.w', ans);
     setTimeout(() => ws.forEach((w, i) => setTimeout(() => w.classList.add('on'), i * 55)), 1100);

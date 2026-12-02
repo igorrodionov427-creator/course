@@ -13,8 +13,8 @@
   <link rel="icon" href="assets/img/logo-mark.svg" type="image/svg+xml">
   <link rel="preload" href="assets/fonts/Manrope-800-cyrillic.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="assets/fonts/CormorantGaramond-italic-500-cyrillic.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="assets/css/fonts.css?v=8">
-  <link rel="stylesheet" href="assets/css/styles.css?v=8">
+  <link rel="stylesheet" href="assets/css/fonts.css?v=20">
+  <link rel="stylesheet" href="assets/css/styles.css?v=20">
 </head>
 <body>
 <a class="skip" href="#main">Перейти к содержанию</a>
@@ -28,9 +28,9 @@
     </a>
     <nav class="nav" aria-label="Основное меню">
       <a href="#catalog">Курсы</a>
-      <a href="#how">Как учимся</a>
+      <a href="#skills">Возможности</a>
       <a href="#for-whom">Для кого</a>
-      <a href="#reviews">Отзывы</a>
+      <a href="#works">Работы ИИ</a>
       <a href="#faq">Вопросы</a>
     </nav>
     <a class="btn btn--line btn--sm hdr__tg" href="https://t.me/ii_prostoBot" target="_blank" rel="noopener" data-contact="bot"><svg class="tg-ico" viewBox="0 0 24 24" aria-hidden="true"><use href="#tg-path"/></svg>Бот в Telegram</a>
@@ -40,7 +40,7 @@
 </header>
 <!-- Меню на телефоне: вне шапки, иначе размытие фона шапки «запирает» его внутри неё -->
 <nav class="mnav" id="mnav" aria-label="Мобильное меню">
-  <a href="#catalog">Курсы</a><a href="#how">Как учимся</a><a href="#for-whom">Для кого</a><a href="#reviews">Отзывы</a><a href="#faq">Вопросы</a>
+  <a href="#catalog">Курсы</a><a href="#skills">Возможности</a><a href="#for-whom">Для кого</a><a href="#works">Работы ИИ</a><a href="#faq">Вопросы</a>
   <a class="btn btn--dark mnav__tg" href="https://t.me/ii_prostoBot" target="_blank" rel="noopener" data-contact="bot"><svg class="tg-ico" viewBox="0 0 24 24" aria-hidden="true"><use href="#tg-path"/></svg>Купить курс в Telegram</a>
 </nav>
 
@@ -59,23 +59,24 @@
         <p class="hero__sub rv">Осваивайте нейросети с нуля. Для работы, творчества, бизнеса и повседневной жизни. Без технического образования и сложных терминов.</p>
         <div class="hero__cta rv">
           <a class="btn btn--dark" href="#catalog">Найти свой курс <i data-lucide="arrow-right"></i></a>
-          <a class="btn btn--line" href="#how">Как проходит обучение</a>
+          <a class="btn btn--line" href="#skills">Чему вы научитесь</a>
         </div>
-        <p class="hero__note rv"><i data-lucide="circle-check"></i>Понятно даже тем, кто никогда не пользовался нейросетями</p>
+        <p class="hero__note rv"><i data-lucide="circle-check"></i>Подходит и тем, кто только начинает, и тем, кто уже пробовал ChatGPT</p>
       </div>
 
-      <figure class="sheet rv" aria-label="Пример разговора с нейросетью из первого урока">
-        <figcaption class="sheet__cap">Пример из первого урока</figcaption>
-        <div class="sheet__q">
-          <span class="sheet__who">Вы пишете</span>
-          <p>Сфотографировала квитанцию за ноябрь. Почему сумма выросла почти на 900 рублей?</p>
-        </div>
-        <div class="sheet__a">
-          <span class="sheet__who">Нейросеть отвечает</span>
-          <p class="sheet__answer">Выросла строка «Отопление»: в октябре его включили с середины месяца, а в ноябре оно работало все 30 дней. Остальные строки остались прежними.</p>
-        </div>
-        <p class="sheet__foot">Такой разговор занимает минуту. На курсе вы научитесь вести его сами.</p>
-      </figure>
+      <aside class="biz rv" aria-labelledby="biz-title">
+        <p class="biz__cap">Для предпринимателей</p>
+        <h2 class="biz__title" id="biz-title">Что ИИ делает <em>для вашего бизнеса</em></h2>
+        <ul class="biz__list">
+          <li><i data-lucide="message-circle"></i><div><b>Отвечает клиентам 24/7</b><span>Бот принимает заявки и записи, пока вы заняты</span></div></li>
+          <li><i data-lucide="megaphone"></i><div><b>Ведёт маркетинг</b><span>Посты, объявления, контент-план и ответы на отзывы</span></div></li>
+          <li><i data-lucide="file-text"></i><div><b>Готовит документы</b><span>Коммерческие предложения, письма, регламенты</span></div></li>
+          <li><i data-lucide="chart-column"></i><div><b>Разбирает цифры</b><span>Продажи, расходы и выгрузки за минуты</span></div></li>
+          <li><i data-lucide="image"></i><div><b>Делает визуал</b><span>Фото товаров, баннеры и ролики без дизайнера</span></div></li>
+          <li><i data-lucide="workflow"></i><div><b>Автоматизирует рутину</b><span>Заявки, рассылки и отчёты работают сами</span></div></li>
+        </ul>
+        <a class="biz__more" href="course.html?id=business-intensive">Курс «Нейросети для бизнеса» <i data-lucide="arrow-right"></i></a>
+      </aside>
     </div>
   </div>
 </section>
@@ -85,7 +86,7 @@
   <div class="wrap">
     <div class="can__head">
       <h2 class="h2 rv" id="can-title">ИИ уже может больше, <span class="serif">чем вы думаете</span></h2>
-      <p class="can__lead rv">Выберите задачу и посмотрите, как нейросеть с ней справляется. Это настоящие примеры из уроков.</p>
+      <p class="can__lead rv">Нейросеть давно умеет не только отвечать на вопросы. ИИ-агенты сами открывают сайты, сравнивают цены, пишут программы и выполняют задачи шаг за шагом. Выберите задачу и посмотрите, как это выглядит.</p>
     </div>
     <div class="can__body">
       <div class="can__tabs rv" role="tablist" aria-label="Примеры задач"></div>
@@ -127,66 +128,15 @@
   </div>
 </section>
 
-<!-- 5. ЧТО ВЫ СДЕЛАЕТЕ САМИ -->
-<section class="made" aria-labelledby="made-title">
+<!-- 6. ЧТО УМЕЕТ ИИ: все возможности, которым учим (список в data.js, SKILLS) -->
+<section class="skills" id="skills" aria-labelledby="skills-title">
   <div class="wrap">
-    <h2 class="h2 rv" id="made-title">Что вы сделаете <span class="serif">своими руками</span></h2>
-    <div class="made__grid">
-      <figure class="art art--card rv">
-        <div class="art__obj card-postcard">
-          <p class="pc__to">Наташе, к юбилею</p>
-          <p class="pc__poem">Пусть сад твой круглый год цветёт,<br>а чемодан зовёт в дорогу.<br>Пусть в пятьдесят начнётся взлёт,<br>и счастья будет очень много.</p>
-        </div>
-        <figcaption>Открытка со стихами для сестры</figcaption>
-      </figure>
-      <figure class="art art--slide rv">
-        <div class="art__obj card-slide">
-          <p class="sl__k">Итоги квартала</p>
-          <p class="sl__t">Продажи выросли<br>во втором месяце</p>
-          <div class="sl__bars" aria-hidden="true"><i style="--h:40%"></i><i style="--h:64%"></i><i style="--h:58%"></i></div>
-        </div>
-        <figcaption>Слайд для презентации из ваших заметок</figcaption>
-      </figure>
-      <figure class="art art--menu rv">
-        <div class="art__obj card-menu">
-          <p class="mn__h">Меню на неделю</p>
-          <dl><dt>Пн</dt><dd>Гречка с курицей и морковью</dd><dt>Вт</dt><dd>Куриный суп с лапшой</dd><dt>Ср</dt><dd>Омлет с овощами</dd><dt>Чт</dt><dd>Котлеты, картофельное пюре</dd><dt>Пт</dt><dd>Рыба с рисом</dd></dl>
-        </div>
-        <figcaption>Меню и список покупок</figcaption>
-      </figure>
-      <figure class="art art--ad rv">
-        <div class="art__obj card-ad">
-          <p class="ad__t">Швейная машинка «Чайка»</p>
-          <p class="ad__p">3 500 ₽</p>
-          <p class="ad__d">В рабочем состоянии. Шьёт ровно, подходит для плотных тканей. В комплекте педаль и инструкция.</p>
-        </div>
-        <figcaption>Объявление для Авито</figcaption>
-      </figure>
-      <figure class="art art--letter rv">
-        <div class="art__obj card-letter">
-          <p>Уважаемые соседи!</p>
-          <p>Мусоровоз второй раз за неделю не смог подъехать к бакам из-за припаркованных машин. Пожалуйста, оставляйте у площадки свободный проезд.</p>
-          <p class="lt__s">Совет дома</p>
-        </div>
-        <figcaption>Объявление в подъезд</figcaption>
-      </figure>
+    <div class="skills__head">
+      <h2 class="h2 rv" id="skills-title">Чему вы <span class="serif">научитесь</span></h2>
+      <p class="skills__lead rv">Всё, что сегодня умеют нейросети и что вы сможете делать сами. Каждой теме посвящены уроки в курсах каталога.</p>
     </div>
-  </div>
-</section>
-
-<!-- 6. КАК ПРОХОДИТ ОБУЧЕНИЕ -->
-<section class="how" id="how" aria-labelledby="how-title">
-  <div class="wrap how__grid">
-    <div class="how__side">
-      <h2 class="h2 rv" id="how-title">Как проходит <span class="serif">обучение</span></h2>
-      <p class="how__lead rv">Четыре шага от заявки до первого результата.</p>
-    </div>
-    <ol class="how__steps">
-      <li class="rv"><span class="how__n">1</span><div><h3>Вы выбираете курс</h3><p>Не знаете, с чего начать? Берите «Нейросети с нуля» или напишите нам, подскажем.</p></div></li>
-      <li class="rv"><span class="how__n">2</span><div><h3>Получаете доступ к урокам</h3><p>Мы присылаем ссылку в мессенджер. Уроки открываются на телефоне и компьютере.</p></div></li>
-      <li class="rv"><span class="how__n">3</span><div><h3>Повторяете за преподавателем</h3><p>Урок длится от 15 до 30 минут. Вы смотрите, ставите на паузу и делаете то же самое у себя.</p></div></li>
-      <li class="rv"><span class="how__n">4</span><div><h3>Применяете в жизни</h3><p>После каждого урока небольшое задание из вашей жизни: письмо, меню, открытка.</p></div></li>
-    </ol>
+    <ol class="skills__list"></ol>
+    <div class="skills__cta rv"><a class="btn btn--dark" href="#catalog">Найти свой курс <i data-lucide="arrow-right"></i></a></div>
   </div>
 </section>
 
@@ -198,11 +148,52 @@
   </div>
 </section>
 
-<!-- 8. ОТЗЫВЫ -->
-<section class="reviews" id="reviews" aria-labelledby="reviews-title">
-  <div class="wrap reviews__grid">
-    <h2 class="h2 rv" id="reviews-title">Отзывы учеников</h2>
-    <div class="reviews__body"></div>
+<!-- 8. РАБОТЫ НЕЙРОСЕТЕЙ: реальные проекты, сделанные с помощью ИИ (скриншоты с voriq.ru/works, личные данные скрыты) -->
+<section class="works" id="works" aria-labelledby="works-title">
+  <div class="wrap">
+    <div class="works__head">
+      <h2 class="h2 rv" id="works-title">Что уже сделано <span class="serif">с помощью нейросетей</span></h2>
+      <p class="works__lead rv">Эти сайты, боты, программы и ролики работают прямо сейчас. Человек описывал задачу обычными словами, а нейросеть писала код, тексты и озвучку. Первые шаги к такому разбираем в курсе <a href="course.html?id=prompts">«Искусство промптов»</a>: схемы, страницы и маленькие программы по описанию.</p>
+    </div>
+    <div class="works__grid">
+      <figure class="wk rv">
+        <a class="wk__img wk__img--link" href="https://pro-style.site" target="_blank" rel="noopener" aria-label="Открыть сайт pro-style.site"><img src="assets/img/works/site-stylist.webp" alt="Главная страница сайта стилиста" loading="lazy" width="1200" height="750"></a>
+        <figcaption><span class="wk__tag">Сайт</span><b>Сайт стилиста</b><p>Услуги, отзывы, дипломы и запись. Перенесли с конструктора на свой код.</p><a class="wk__site" href="https://pro-style.site" target="_blank" rel="noopener">pro-style.site <i data-lucide="arrow-up-right"></i></a></figcaption>
+      </figure>
+      <figure class="wk rv">
+        <div class="wk__img wk__img--video"><video src="assets/img/works/voriq-0rub.mp4" poster="assets/img/works/voriq-0rub.webp" muted loop playsinline preload="none" width="540" height="960"></video></div>
+        <figcaption><span class="wk__tag">Видео</span><b>Ролик для соцсетей</b><p>Сценарий, озвучка нейросетевым голосом, анимация и субтитры. 43 секунды.</p></figcaption>
+      </figure>
+      <figure class="wk rv">
+        <button class="wk__img wk__img--zoom" type="button" data-lb="assets/img/works/smm-calendar.webp" aria-label="Открыть изображение крупно"><img src="assets/img/works/smm-calendar.webp" alt="Календарь публикаций в панели для соцсетей" loading="lazy" width="1200" height="675"></button>
+        <figcaption><span class="wk__tag">Программа</span><b>Панель для ведения соцсетей</b><p>Загружаете контент-план на месяц, посты выходят сами по расписанию во все соцсети.</p></figcaption>
+      </figure>
+      <figure class="wk rv">
+        <button class="wk__img wk__img--zoom" type="button" data-lb="assets/img/works/bot-lead-card.webp" aria-label="Открыть изображение крупно"><img src="assets/img/works/bot-lead-card.webp" alt="Карточка заявки от Telegram-бота" loading="lazy" width="700" height="774"></button>
+        <figcaption><span class="wk__tag">Бот</span><b>Бот для заявок</b><p>Задаёт клиенту пару вопросов и присылает владельцу готовую карточку заявки.</p></figcaption>
+      </figure>
+      <figure class="wk rv">
+        <button class="wk__img wk__img--zoom" type="button" data-lb="assets/img/works/voiceover-app.webp" aria-label="Открыть изображение крупно"><img src="assets/img/works/voiceover-app.webp" alt="Окно программы для озвучки видео" loading="lazy" width="680" height="690"></button>
+        <figcaption><span class="wk__tag">Программа</span><b>Озвучка видео за минуту</b><p>Выбираете ролик, вставляете текст, и программа озвучивает его нейросетевым голосом.</p></figcaption>
+      </figure>
+      <figure class="wk rv">
+        <a class="wk__img wk__img--link" href="https://egolab.shop" target="_blank" rel="noopener" aria-label="Открыть сайт egolab.shop"><img src="assets/img/works/site-shop.webp" alt="Интернет-магазин спортивного питания" loading="lazy" width="1200" height="750"></a>
+        <figcaption><span class="wk__tag">Сайт</span><b>Интернет-магазин</b><p>Каталог, корзина, промокоды и доставка для магазина спортивного питания.</p><a class="wk__site" href="https://egolab.shop" target="_blank" rel="noopener">egolab.shop <i data-lucide="arrow-up-right"></i></a></figcaption>
+      </figure>
+      <figure class="wk rv">
+        <button class="wk__img wk__img--zoom" type="button" data-lb="assets/img/works/shop-orders.webp" aria-label="Открыть изображение крупно"><img src="assets/img/works/shop-orders.webp" alt="Уведомления о заказах в Telegram" loading="lazy" width="1040" height="892"></button>
+        <figcaption><span class="wk__tag">Бот</span><b>Заказы с сайта в Telegram</b><p>Каждый новый заказ и вопрос покупателя сразу приходит владельцу в телефон.</p></figcaption>
+      </figure>
+      <figure class="wk rv">
+        <button class="wk__img wk__img--zoom" type="button" data-lb="assets/img/works/calls-tracker.webp" aria-label="Открыть изображение крупно"><img src="assets/img/works/calls-tracker.webp" alt="Таблица компаний в трекере звонков" loading="lazy" width="1367" height="782"></button>
+        <figcaption><span class="wk__tag">Программа</span><b>Трекер звонков</b><p>База компаний, итоги звонков и поиск по всему. Своя программа вместо таблиц.</p></figcaption>
+      </figure>
+      <figure class="wk rv">
+        <button class="wk__img wk__img--zoom" type="button" data-lb="assets/img/works/mail-bot.webp" aria-label="Открыть изображение крупно"><img src="assets/img/works/mail-bot.webp" alt="Статистика бота рассылки писем" loading="lazy" width="657" height="847"></button>
+        <figcaption><span class="wk__tag">Бот</span><b>Рассылка писем</b><p>Сам находит почты компаний и пишет им аккуратно, чтобы ящик не заблокировали.</p></figcaption>
+      </figure>
+    </div>
+    <div class="works__more rv"><a class="btn btn--line" href="https://voriq.ru/works/" target="_blank" rel="noopener">Посмотреть ещё работы <i data-lucide="arrow-up-right"></i></a></div>
   </div>
 </section>
 
@@ -239,7 +230,7 @@
       </a>
       <p>Нейросети без сложных слов</p>
     </div>
-    <div class="ftr__col"><b>Обучение</b><a href="#catalog">Каталог</a><a href="#how">Как учимся</a><a href="#faq">Вопросы</a></div>
+    <div class="ftr__col"><b>Обучение</b><a href="#catalog">Каталог</a><a href="#skills">Возможности</a><a href="#faq">Вопросы</a></div>
     <div class="ftr__col"><b>Связь</b><a href="#" data-contact="bot">Бот для покупки курсов</a><a href="#" data-contact="order">Написать нам</a><a href="#" data-contact="email"></a></div>
     <div class="ftr__col"><b>Соцсети</b><a href="#" data-contact="telegram">Telegram-канал</a><a href="#" data-contact="vk">ВКонтакте</a><a href="#" data-contact="tiktok">TikTok</a></div>
     <div class="ftr__col"><b>Документы</b><a href="privacy.html">Политика конфиденциальности</a><a href="oferta.html">Публичная оферта</a></div>
@@ -247,11 +238,13 @@
   <div class="wrap ftr__bottom"><span>© <span class="js-year"></span> ИИ просто</span></div>
 </footer>
 
+<div class="lb" id="lb" role="dialog" aria-label="Изображение крупно" hidden><img alt=""><button class="lb__x" type="button" aria-label="Закрыть">×</button></div>
+
 <a class="dock" href="https://t.me/ii_prostoBot" target="_blank" rel="noopener" data-contact="bot" aria-label="Открыть бота ИИ просто в Telegram"><svg class="tg-ico" viewBox="0 0 24 24" aria-hidden="true"><use href="#tg-path"/></svg><span>Купить в Telegram</span></a>
 
 <script src="assets/js/lenis.min.js"></script>
 <script src="assets/js/lucide.min.js"></script>
-<script src="assets/js/data.js?v=8"></script>
-<script src="assets/js/main.js?v=8"></script>
+<script src="assets/js/data.js?v=20"></script>
+<script src="assets/js/main.js?v=20"></script>
 </body>
 </html>
