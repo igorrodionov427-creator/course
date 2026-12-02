@@ -27,7 +27,10 @@ window.SITE = {
     telegram: '',                             // TODO: ссылка на канал (пусто = ссылка скрыта)
     vk: '',                                   // TODO: ссылка ВКонтакте (пусто = скрыта)
     tiktok: 'https://www.tiktok.com/@prosto_ai',
-    email: '',                                // TODO: почта (пусто = скрыта)
+    email: 'igor281210@gmail.com',
+    phone: '+79670450339',                    // показывается как +7 967 045-03-39
+    whatsapp: 'https://wa.me/79670450339',
+    max: 'https://max.ru/u/f9LHodD0cOI2tlgtGSDxYNm3lBYSskgV4OjiwH2SbofnAP5cFvRZjvrQSvo',
   },
 
   KINDS: [

@@ -19,7 +19,7 @@
   $$('[data-contact]').forEach(a => {
     const k = a.dataset.contact, v = S.CONTACTS[k];
     if (!v) { a.remove(); return; }
-    if (k === 'email') { a.href = 'mailto:' + v; a.textContent = v; }
+    if (k === 'email') { a.href = 'mailto:' + v; a.textContent = v; } else if (k === 'phone') { a.href = 'tel:' + v; if (!a.children.length) a.textContent = v.replace(/^\+7(\d{3})(\d{3})(\d{2})(\d{2})$/, '+7 $1 $2-$3-$4'); }
     else { a.href = v; a.target = '_blank'; a.rel = 'noopener'; }
   });
   $$('.js-year').forEach(y => y.textContent = new Date().getFullYear());
