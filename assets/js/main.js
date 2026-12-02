@@ -1,17 +1,21 @@
-/* ИИ просто: каталог, примеры, FAQ, анимации. Все данные в data.js */
+/* ИИ просто: главная. Все тексты и курсы в data.js */
 (function () {
   const S = window.SITE;
   const $ = (s, r = document) => r.querySelector(s);
   const $$ = (s, r = document) => [...r.querySelectorAll(s)];
   const esc = s => String(s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
-  const rub = n => n === 0 ? 'Бесплатно' : n.toLocaleString('ru-RU').replace(/ /g, ' ') + ' ₽';
+  const rub = n => n === 0 ? 'Бесплатно' : n.toLocaleString('ru-RU').replace(/\s/g, ' ') + ' ₽';
+  const ico = (n, cls = '') => `<svg class="i ${cls}"><use href="#i-${n}"/></svg>`;
+  const html = document.documentElement;
   const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
-  // Телефон и планшет: без анимаций появления. Компьютер: плавная прокрутка колёсиком
-  const touch = matchMedia('(hover: none), (pointer: coarse), (max-width: 900px)').matches;
-  if (touch) document.documentElement.classList.add('no-anim');
-  const buy = x => x.checkoutUrl || S.CONTACTS.order;
+  const touch = matchMedia('(hover: none), (pointer: coarse)').matches;
+  if (reduce) html.classList.add('reduce');
+  const byId = id => S.COURSES.find(c => c.id === id);
+  // Обложка-книга курса
+  const book = (c, alt) => `<span class="book"${alt ? ` role="img" aria-label="Обложка курса «${esc(c.title)}»"` : ''}><img src="${esc(c.photo)}" alt="" loading="lazy" decoding="async" width="855" height="1200"><span class="book__top"><span>${esc(S.KIND_LABEL[c.kind] || '')}</span><b>${c.price === 0 ? 'Бесплатно' : esc(c.topic || '')}</b></span><span class="book__title">${esc(c.title)}</span></span>`;
+  const buy = x => x.checkoutUrl || (S.CONTACTS.bot + '?start=c_' + encodeURIComponent(x.id));
 
-  // Контакты
+  // Контакты: пустые ссылки прячем
   $$('[data-contact]').forEach(a => {
     const k = a.dataset.contact, v = S.CONTACTS[k];
     if (!v) { a.remove(); return; }
@@ -22,14 +26,13 @@
 
   // Шапка
   const hdr = $('.hdr');
-  const top = document.createElement('div'); top.style.cssText = 'position:absolute;top:0;left:0;width:1px;height:6px';
-  document.body.prepend(top);
-  new IntersectionObserver(([e]) => hdr.classList.toggle('scrolled', !e.isIntersecting)).observe(top);
+  const onScroll = () => hdr.classList.toggle('scrolled', scrollY > 8);
+  addEventListener('scroll', onScroll, { passive: true }); onScroll();
 
-  // Плавная прокрутка, как на pro-style.site
+  // Плавная прокрутка на компьютере
   let lenis = null;
   if (window.Lenis && !reduce && !touch) {
-    lenis = new Lenis({ lerp: 0.085, smoothWheel: true, wheelMultiplier: 1, touchMultiplier: 1 });
+    lenis = new Lenis({ lerp: 0.09, smoothWheel: true });
     const raf = t => { lenis.raf(t); requestAnimationFrame(raf); }; requestAnimationFrame(raf);
   }
   document.addEventListener('click', e => {
@@ -37,127 +40,227 @@
     const id = a.getAttribute('href'); if (id === '#') return;
     const t = id === '#top' ? document.body : document.querySelector(id); if (!t) return;
     e.preventDefault(); setMenu(false);
-    if (lenis) lenis.scrollTo(t === document.body ? 0 : t, { offset: t === document.body ? 0 : -72, duration: 1.4, easing: x => 1 - Math.pow(1 - x, 4) });
-    else (t === document.body ? window.scrollTo({ top: 0, behavior: 'smooth' }) : t.scrollIntoView({ behavior: 'smooth' }));
+    const off = id.startsWith('#sec-') ? -170 : -84;
+    if (lenis) lenis.scrollTo(t === document.body ? 0 : t, { offset: t === document.body ? 0 : off, duration: 1.3, easing: x => 1 - Math.pow(1 - x, 4) });
+    else scrollTo({ top: t === document.body ? 0 : t.getBoundingClientRect().top + scrollY + off, behavior: reduce ? 'auto' : 'smooth' });
     history.replaceState(null, '', id === '#top' ? location.pathname : id);
   });
 
-  // Мобильное меню на весь экран
+  // Мобильное меню
   const burger = $('.burger');
   function setMenu(open) {
-    document.body.classList.toggle('nav-open', open);
+    html.classList.toggle('nav-open', open); document.body.classList.toggle('nav-open', open);
     burger.setAttribute('aria-expanded', open); burger.setAttribute('aria-label', open ? 'Закрыть меню' : 'Открыть меню');
     if (lenis) open ? lenis.stop() : lenis.start();
   }
   burger.addEventListener('click', () => setMenu(!document.body.classList.contains('nav-open')));
   addEventListener('keydown', e => { if (e.key === 'Escape') setMenu(false); });
 
-  // Примеры задач (вкладки)
-  const tabs = $('.can__tabs'), panel = $('.can__panel');
-  if (tabs) {
-    tabs.innerHTML = S.EXAMPLES.map((e, i) => `<button class="can__tab" role="tab" id="ex-${i}" aria-selected="${i === 0}" data-i="${i}"><small>${String(i + 1).padStart(2, '0')}</small>${esc(e.tab)}</button>`).join('');
-    const show = (i, anim) => {
-      const e = S.EXAMPLES[i];
-      const fill = () => { $('.can__ask', panel).textContent = e.ask; $('.can__answer', panel).textContent = e.answer; panel.setAttribute('aria-labelledby', 'ex-' + i); panel.classList.remove('fade'); };
-      if (anim && !reduce) { panel.classList.add('fade'); setTimeout(fill, 220); } else fill();
-      $$('.can__tab', tabs).forEach(t => t.setAttribute('aria-selected', t.dataset.i == i));
+  // Печать текста по буквам
+  const typeIn = (el, text, speed = 22) => new Promise(res => {
+    if (reduce) { el.textContent = text; return res(); }
+    el.textContent = ''; el.classList.add('caret'); let i = 0;
+    const step = () => { i += 1 + (Math.random() < .25 ? 1 : 0); el.textContent = text.slice(0, i); if (i < text.length) el._t = setTimeout(step, speed); else { el.classList.remove('caret'); res(); } };
+    step();
+  });
+  const wait = ms => new Promise(r => setTimeout(r, reduce ? 0 : ms));
+
+  // ===== Первый экран =====
+  requestAnimationFrame(() => setTimeout(() => html.classList.add('ready'), 60));
+  (async () => {
+    const q = $('.js-type'), after = $('.js-after'), gen = $('.js-gen'), steps = $$('.js-steps li');
+    if (!q) return;
+    after.style.visibility = 'hidden';
+    await wait(900); await typeIn(q, q.dataset.text, 26);
+    await wait(450); after.style.visibility = ''; after.classList.add('swap');
+    gen.classList.add('on');
+    $$('.stage .js-bars').forEach(b => b.classList.add('on'));
+    for (const li of steps) { await wait(650); li.classList.add('ok'); }
+  })();
+  // Лёгкий параллакс композиции за мышью
+  const stage = $('.stage');
+  if (stage && !touch && !reduce) {
+    const layers = $$('.st', stage).map((el, i) => ({ el, k: [10, 18, 26, 22, 14][i] || 12 }));
+    let raf = 0, mx = 0, my = 0;
+    addEventListener('mousemove', e => {
+      mx = e.clientX / innerWidth - .5; my = e.clientY / innerHeight - .5;
+      if (!raf) raf = requestAnimationFrame(() => { raf = 0; if (scrollY > innerHeight) return; layers.forEach(({ el, k }) => { el.style.translate = `${(-mx * k).toFixed(1)}px ${(-my * k).toFixed(1)}px`; }); });
+    }, { passive: true });
+  }
+
+  // ===== Демонстрация задач =====
+  const tabs = $('.demo__tabs'), win = $('.demo__win');
+  if (tabs && S.EXAMPLES) {
+    tabs.innerHTML = S.EXAMPLES.map((e, i) => `<button class="demo__tab" type="button" role="tab" id="ex-${i}" aria-selected="${i === 0}" data-i="${i}">${esc(e.tab)}</button>`).join('');
+    const ask = $('.demo__ask', win), ans = $('.demo__answer', win);
+    let run = 0;
+    const show = async (i, anim) => {
+      const e = S.EXAMPLES[i], my = ++run;
+      $$('.demo__tab', tabs).forEach(t => t.setAttribute('aria-selected', t.dataset.i == i));
+      win.setAttribute('aria-labelledby', 'ex-' + i);
+      clearTimeout(ask._t); clearTimeout(ans._t);
+      ask.textContent = e.ask; ask.classList.remove('swap'); void ask.offsetWidth; ask.classList.add('swap');
+      if (!anim || reduce) { ans.innerHTML = ''; const d = document.createElement('div'); d.className = 'msg msg--ai'; d.textContent = e.answer; ans.append(d); return; }
+      ans.innerHTML = '<div class="typing" aria-hidden="true"><i></i><i></i><i></i></div>';
+      await wait(800); if (my !== run) return;
+      const d = document.createElement('div'); d.className = 'msg msg--ai'; ans.innerHTML = ''; ans.append(d);
+      await typeIn(d, e.answer, 9);
     };
-    tabs.addEventListener('click', ev => { const t = ev.target.closest('.can__tab'); if (t) show(+t.dataset.i, true); });
+    let touched = false;
+    tabs.addEventListener('click', ev => { const t = ev.target.closest('.demo__tab'); if (t) { touched = true; show(+t.dataset.i, true); } });
     tabs.addEventListener('keydown', ev => {
-      if (!['ArrowDown', 'ArrowUp', 'ArrowLeft', 'ArrowRight'].includes(ev.key)) return;
+      if (!['ArrowLeft', 'ArrowRight'].includes(ev.key)) return;
       ev.preventDefault();
-      const all = $$('.can__tab', tabs), cur = all.findIndex(t => t.getAttribute('aria-selected') === 'true');
-      const n = (cur + (['ArrowDown', 'ArrowRight'].includes(ev.key) ? 1 : -1) + all.length) % all.length;
-      all[n].focus(); show(n, true);
+      const all = $$('.demo__tab', tabs), cur = all.findIndex(t => t.getAttribute('aria-selected') === 'true');
+      const n = (cur + (ev.key === 'ArrowRight' ? 1 : -1) + all.length) % all.length;
+      touched = true; all[n].focus(); show(n, true);
     });
     show(0, false);
+    // первый показ с печатью, когда блок впервые виден
+    new IntersectionObserver(([en], o) => { if (en.isIntersecting) { o.disconnect(); if (!touched) show(0, true); } }, { threshold: .4 }).observe(win);
   }
 
-  // Каталог
-  const shelf = $('.shelf');
-  if (shelf) {
-    const card = c => {
-      const size = (c.cover && c.cover.size) || 'std', tone = (c.cover && c.cover.tone) || 'paper';
-      return `<a class="prod prod--${size}" data-kind="${c.kind}" href="course.html?id=${encodeURIComponent(c.id)}">
-        <div class="cover tone-${tone}${c.photo ? ' has-photo' : ''}">
-          ${c.photo ? `<img src="${esc(c.photo)}" alt="" loading="lazy" decoding="async">` : ''}
-          <div class="cover__top"><span>${esc(S.KIND_LABEL[c.kind] || '')}</span><span>${esc(c.topic || '')}</span></div>
-          ${c.badge && size === 'feature' ? `<span class="cover__badge">${esc(c.badge)}</span>` : ''}
-          <div><p class="cover__title">${esc(c.title)}</p><div class="cover__rule"></div></div>
-        </div>
-        <div class="prod__info">
-          <h3 class="prod__title">${esc(c.title)}</h3>
-          <p class="prod__short">${esc(c.short)}</p>
-          <p class="prod__meta"><span><i data-lucide="signal"></i>Сложность: ${esc(c.level)}</span></p>
-          <div class="prod__foot"><span class="price">${c.priceFrom ? '<small>от </small>' : ''}${rub(c.price)}</span><span class="prod__go">Смотреть курс <i data-lucide="arrow-right"></i></span></div>
-        </div>
-      </a>`;
-    };
-    const byId = id => S.COURSES.find(c => c.id === id);
-    shelf.innerHTML = S.SECTIONS.map(g => `<div class="shelf__sec" id="sec-${g.id}">
-      <div class="shelf__head rv"><h3>${esc(g.title)}</h3><p>${esc(g.text)}</p></div>
-      <div class="shelf__grid">${g.ids.map(byId).filter(Boolean).map(card).join('')}</div></div>`).join('');
+  // Полный список тем
+  const tg = $('.topics__grid');
+  if (tg && S.SKILLS) tg.innerHTML = S.SKILLS.map((g, i) => `<li><h4><span>${String(i + 1).padStart(2, '0')}</span>${esc(g.title)}</h4><ul>${g.items.map(x => `<li>${esc(x)}</li>`).join('')}</ul></li>`).join('');
 
-    const B = S.BUNDLE, inc = B.includes.map(id => S.COURSES.find(c => c.id === id)).filter(Boolean);
-    const sum = inc.reduce((a, c) => a + c.price, 0);
-    $('#bundle').innerHTML = `<h3>${esc(B.title)}</h3><p>${esc(B.text)}</p>
-      <p class="deal__list">${inc.map(c => esc(c.title)).join(', ')}</p>
-      <div class="deal__foot"><span class="price">${rub(B.price)}${sum > B.price ? `<span class="old">${rub(sum)}</span>` : ''}</span>
-      <a class="btn btn--dark" href="${esc(buy(B))}" target="_blank" rel="noopener">Купить в Telegram</a></div>`;
-    const P = S.PERSONAL;
-    $('#personal').innerHTML = `<h3>${esc(P.title)}</h3><p>${esc(P.text)}</p>
-      <div class="deal__foot"><span class="price">${rub(P.price)} <small>${esc(P.unit)}</small></span>
-      <a class="btn btn--line" href="${esc(buy(P))}" target="_blank" rel="noopener">Записаться на консультацию</a></div>
-      <p class="deal__tip"><i data-lucide="sparkles"></i>Совет: берите курс и одну консультацию. На созвоне доделаем то, что не получилось самому.</p>`;
-  }
-
-  // Что умеет ИИ
-  const sk = $('.skills__list');
-  if (sk && S.SKILLS) sk.innerHTML = S.SKILLS.map((g, i) => `<li class="sk rv">
-      <span class="sk__n">${String(i + 1).padStart(2, '0')}</span>
-      <h3 class="sk__t">${esc(g.title)}</h3>
-      <ul class="sk__items">${g.items.map(x => `<li>${esc(x)}</li>`).join('')}</ul>
-    </li>`).join('');
-
-  // Для кого
-  const who = $('.who__list');
-  if (who) who.innerHTML = S.AUDIENCE.map(a => `<li class="rv"><b>${esc(a.who)}</b><p>${esc(a.text)}</p></li>`).join('');
-
-  // Отзывы: только настоящие. Пока их нет, показываем честное пустое место
-  const rb = $('.reviews__body');
-  if (rb) rb.innerHTML = S.REVIEWS.length
-    ? S.REVIEWS.map(r => `<figure class="quote rv"><blockquote>«${esc(r.text)}»</blockquote><figcaption>${esc(r.name)}, ${esc(r.role)}</figcaption></figure>`).join('')
-    : `<div class="rv-empty rv"><div class="rv-empty__q" aria-hidden="true">“</div><h3>Здесь появятся отзывы первых учеников</h3><p>Мы публикуем только настоящие отзывы, с именем и разрешением автора. Пройдёте курс? Расскажите, как всё прошло.</p></div>`;
-
-  // Ролик в блоке работ играет без звука, только когда виден на экране
-  $$('.wk__img--video video').forEach(v => {
-    if (reduce) return;
-    new IntersectionObserver(([en]) => { if (en.isIntersecting) v.play().catch(() => {}); else v.pause(); }, { threshold: .35 }).observe(v);
+  // Копирование готового запроса
+  const cp = $('.js-copy');
+  if (cp) cp.addEventListener('click', async () => {
+    const t = $('.js-prompt').textContent, lab = $('span', cp);
+    try { await navigator.clipboard.writeText(t); lab.textContent = 'Скопировано'; } catch (e) { lab.textContent = 'Выделите текст'; }
+    setTimeout(() => lab.textContent = 'Копировать', 1800);
   });
 
-  // Крупный просмотр скриншотов в блоке работ (сайты не увеличиваются, они ведут на живой сайт)
+  // ===== Для кого =====
+  const wTabs = $('.who__tabs'), wPanel = $('.who__panel');
+  if (wTabs && S.PERSONAS) {
+    const icons = { biz: 'brief', pro: 'laptop', new: 'sprout', art: 'palette', life: 'home' };
+    wTabs.innerHTML = S.PERSONAS.map((p, i) => `<button class="who__tab" type="button" role="tab" id="wt-${p.id}" aria-selected="${i === 0}" data-i="${i}"><span>${ico(icons[p.id] || 'spark')}</span>${esc(p.tab)}</button>`).join('');
+    const render = (i, anim) => {
+      const p = S.PERSONAS[i];
+      $$('.who__tab', wTabs).forEach(t => t.setAttribute('aria-selected', t.dataset.i == i));
+      wPanel.dataset.tone = p.id; wPanel.setAttribute('aria-labelledby', 'wt-' + p.id);
+      wPanel.innerHTML = `<div class="who__body ${anim ? 'swap' : ''}">
+          <h3>${esc(p.title)}</h3><p>${esc(p.text)}</p>
+          <ul class="who__tasks">${p.tasks.map(t => `<li>${ico('check')}${esc(t)}</li>`).join('')}</ul>
+          <div class="who__courses"><span>Начните с курсов:</span>${p.courses.map(byId).filter(Boolean).map(c => `<a class="who__course" href="course.html?id=${encodeURIComponent(c.id)}"><img src="${esc(c.photo)}" alt="" loading="lazy">${esc(c.title)}</a>`).join('')}</div>
+        </div>
+        <div class="who__visual${anim ? ' swap' : ''}">${p.book && byId(p.book) ? book(byId(p.book), true) : `<img src="${esc(p.img)}" alt="${esc(p.imgAlt || '')}" loading="lazy">`}</div>`;
+    };
+    wTabs.addEventListener('click', e => { const t = e.target.closest('.who__tab'); if (t) render(+t.dataset.i, !reduce); });
+    wTabs.addEventListener('keydown', ev => {
+      if (!['ArrowLeft', 'ArrowRight'].includes(ev.key)) return;
+      ev.preventDefault();
+      const all = $$('.who__tab', wTabs), cur = all.findIndex(t => t.getAttribute('aria-selected') === 'true');
+      const n = (cur + (ev.key === 'ArrowRight' ? 1 : -1) + all.length) % all.length;
+      all[n].focus(); render(n, !reduce);
+    });
+    render(0, false);
+  }
+
+  // ===== Каталог =====
+  const shelf = $('.shelf');
+  if (shelf) {
+    const LV = { 'С нуля': 'С нуля', 'Начальный': 'Начальный', 'Средний': 'Средний', 'Продвинутый': 'Продвинутый' };
+    const card = c => `<a class="prod rv" href="course.html?id=${encodeURIComponent(c.id)}" aria-label="${esc(c.title)}: подробнее">
+        <div class="prod__cover">${book(c)}</div>
+        <div class="prod__body">
+          <div class="prod__tags"><span class="pill ${c.price === 0 ? 'pill--lime' : ''}">${esc(S.KIND_LABEL[c.kind] || '')}</span><span class="pill">${ico('bolt')}${esc(LV[c.level] || c.level)}</span>${c.badge ? `<span class="pill pill--dark">${esc(c.badge)}</span>` : ''}</div>
+          <h3 class="prod__title">${esc(c.title)}</h3>
+          <p class="prod__short">${esc(c.short)}</p>
+          <ul class="prod__learn">${(c.learn || []).slice(0, 3).map(l => `<li>${ico('check')}${esc(l)}</li>`).join('')}</ul>
+          <div class="prod__foot"><span class="price">${c.priceFrom ? '<small>от </small>' : ''}${rub(c.price)}</span><span class="prod__go">Подробнее<span>${ico('go')}</span></span></div>
+        </div>
+      </a>`;
+    const secs = S.SECTIONS.map(g => ({ ...g, list: g.ids.filter(id => id !== 'free-start').map(byId).filter(Boolean) }));
+    shelf.innerHTML = secs.map(g => `<div class="shelf__sec" id="sec-${g.id}">
+      <div class="shelf__head rv"><h3>${esc(g.title)}<small>${g.list.length}</small></h3><p>${esc(g.text)}</p></div>
+      <div class="shelf__grid">${g.list.map(card).join('')}</div></div>`).join('');
+
+    const nav = $('.cat__nav');
+    const short = { start: 'С чего начать', work: 'Работа и бизнес', create: 'Творчество', pro: 'Продвинутым' };
+    nav.innerHTML = `<a href="#free">Бесплатно <small>0 ₽</small></a>` + secs.map(g => `<a href="#sec-${g.id}">${esc(short[g.id] || g.title)} <small>${g.list.length}</small></a>`).join('');
+    const navLinks = $$('a', nav);
+    const targets = navLinks.map(a => $(a.getAttribute('href')));
+    const spy = () => {
+      const y = innerHeight * .35; let cur = -1;
+      targets.forEach((t, i) => { if (t && t.getBoundingClientRect().top < y) cur = i; });
+      navLinks.forEach((a, i) => a.classList.toggle('on', i === cur));
+    };
+    addEventListener('scroll', spy, { passive: true }); spy();
+
+    // Бесплатный курс крупно
+    const F = byId('free-start');
+    if (F) $('#free').innerHTML = `<div class="free__body">
+        <span class="pill pill--lime" style="align-self:flex-start">${ico('spark')}Начните отсюда, бесплатно</span>
+        <h3>${esc(F.title)}</h3>
+        <p>${esc(F.short)}</p>
+        <ul class="free__list">${F.learn.map(l => `<li>${ico('check')}${esc(l)}</li>`).join('')}</ul>
+        <div class="free__cta">
+          <a class="btn btn--lime" href="${esc(F.file)}" download>${ico('down')}Скачать PDF бесплатно</a>
+          <a class="btn btn--glass" href="course.html?id=free-start">Подробнее о курсе</a>
+        </div>
+      </div>
+      <div class="free__vis"><span class="free__price">0 ₽</span>${book(F, true)}</div>`;
+
+    const B = S.BUNDLE, inc = B.includes.map(byId).filter(Boolean);
+    const sum = inc.reduce((a, c) => a + c.price, 0);
+    $('#bundle').innerHTML = `<span class="pill pill--lime" style="align-self:flex-start">Выгоднее всего</span><h3>${esc(B.title)}</h3><p>${esc(B.text)}</p>
+      <ul class="deal__list">${inc.map(c => `<li>${esc(c.title)}</li>`).join('')}</ul>
+      <div class="deal__foot"><span class="price">${rub(B.price)}${sum > B.price ? `<span class="old">${rub(sum)}</span>` : ''}</span>
+      <a class="btn btn--lime" href="${esc(B.checkoutUrl || S.CONTACTS.bot)}" target="_blank" rel="noopener">${ico('tg')}Купить в Telegram</a></div>`;
+    const P = S.PERSONAL;
+    $('#personal').innerHTML = `<span class="pill pill--dark" style="align-self:flex-start">${ico('cam')}По видеосвязи</span><h3>${esc(P.title)}</h3><p>${esc(P.text)}</p>
+      <p class="deal__tip">${ico('spark')}Совет: берите курс и одну консультацию. На созвоне доделаем то, что не получилось самому.</p>
+      <div class="deal__foot"><span class="price">${rub(P.price)} <small>${esc(P.unit)}</small></span>
+      <a class="btn btn--dark" href="${esc(P.checkoutUrl || S.CONTACTS.order)}" target="_blank" rel="noopener">Записаться</a></div>`;
+  }
+
+  // ===== Работы: фильтр =====
+  const wf = $('.wk__filters');
+  if (wf) {
+    const items = $$('.wk');
+    const types = [['all', 'Все'], ['site', 'Сайты'], ['video', 'Видео'], ['app', 'Программы'], ['bot', 'Боты']];
+    wf.innerHTML = types.map(([k, t], i) => `<button class="wk__f" type="button" data-f="${k}" aria-pressed="${i === 0}">${t}<small>${k === 'all' ? items.length : items.filter(x => x.dataset.type === k).length}</small></button>`).join('');
+    wf.addEventListener('click', e => {
+      const b = e.target.closest('.wk__f'); if (!b) return;
+      const f = b.dataset.f;
+      $$('.wk__f', wf).forEach(x => x.setAttribute('aria-pressed', x === b));
+      items.forEach(x => { const on = f === 'all' || x.dataset.type === f; x.classList.toggle('hide', !on); if (on && !reduce) { x.classList.remove('swap'); void x.offsetWidth; x.classList.add('swap'); } x.classList.add('in'); });
+    });
+  }
+
+  // Ролики играют без звука, только когда видны
+  $$('video').forEach(v => {
+    if (reduce) return;
+    new IntersectionObserver(([en]) => { if (en.isIntersecting) { v.preload = 'auto'; v.play().catch(() => {}); } else v.pause(); }, { threshold: .35 }).observe(v);
+  });
+
+  // Лайтбокс
   const lb = $('#lb');
   if (lb) {
     const lbImg = $('img', lb);
-    const close = () => { if (lb.hidden) return; lb.classList.remove('on'); setTimeout(() => { lb.hidden = true; lbImg.src = ''; }, 300); if (lenis) lenis.start(); };
-    $$('[data-lb]').forEach(b => b.addEventListener('click', () => {
-      lbImg.src = b.dataset.lb; lbImg.alt = ($('img', b) || {}).alt || '';
+    let last = null;
+    const close = () => { if (lb.hidden) return; lb.classList.remove('on'); setTimeout(() => { lb.hidden = true; lbImg.src = ''; }, 300); if (lenis) lenis.start(); if (last) last.focus(); };
+    document.addEventListener('click', e => {
+      const b = e.target.closest('[data-lb]'); if (!b) return;
+      last = b; lbImg.src = b.dataset.lb; lbImg.alt = ($('img', b) || {}).alt || '';
       lb.hidden = false; requestAnimationFrame(() => lb.classList.add('on')); if (lenis) lenis.stop(); $('.lb__x', lb).focus();
-    }));
+    });
     lb.addEventListener('click', close);
     addEventListener('keydown', e => { if (e.key === 'Escape') close(); });
   }
 
-  // Вопросы
+  // ===== Вопросы =====
   const acc = $('.acc');
   if (acc) {
-    acc.innerHTML = S.FAQ.map(f => `<details><summary>${esc(f.q)}<span class="pm" aria-hidden="true"></span></summary><div class="a"><p class="ans">${esc(f.a)}</p></div></details>`).join('');
-    // Плавное раскрытие, открыт один вопрос за раз
+    acc.innerHTML = S.FAQ.map(f => `<details class="rv"><summary>${esc(f.q)}<span class="pm" aria-hidden="true"></span></summary><div class="a"><p class="ans">${esc(f.a)}</p></div></details>`).join('');
     const anim = (d, open) => {
       const body = $('.a', d);
       if (reduce) { d.open = open; return; }
-      if (open) { d.open = true; const h = body.scrollHeight; body.animate([{ height: '0px', opacity: 0 }, { height: h + 'px', opacity: 1 }], { duration: 560, easing: 'cubic-bezier(.22,.8,.24,1)' }); }
-      else { const h = body.scrollHeight; body.animate([{ height: h + 'px', opacity: 1 }, { height: '0px', opacity: 0 }], { duration: 380, easing: 'ease' }).onfinish = () => { d.open = false; }; }
+      if (open) { d.open = true; const h = body.scrollHeight; body.animate([{ height: '0px', opacity: 0 }, { height: h + 'px', opacity: 1 }], { duration: 480, easing: 'cubic-bezier(.2,.8,.2,1)' }); }
+      else { const h = body.scrollHeight; body.animate([{ height: h + 'px', opacity: 1 }, { height: '0px', opacity: 0 }], { duration: 320, easing: 'ease' }).onfinish = () => { d.open = false; }; }
     };
     const all = $$('details', acc);
     all.forEach(d => $('summary', d).addEventListener('click', e => {
@@ -168,30 +271,32 @@
     }));
   }
 
-  if (window.lucide) lucide.createIcons();
-
-  // Появление при прокрутке
-  const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } }), { rootMargin: '0px 0px -6% 0px' });
+  // Появление при прокрутке (с лесенкой внутри одного ряда)
+  const io = new IntersectionObserver(es => es.forEach(e => {
+    if (!e.isIntersecting) return;
+    e.target.classList.add('in'); io.unobserve(e.target);
+    $$('.js-bars', e.target).forEach(b => b.classList.add('on'));
+  }), { rootMargin: '0px 0px -8% 0px' });
   $$('.rv').forEach(el => {
-    const sib = el.parentElement ? [...el.parentElement.children].filter(x => x.classList.contains('rv')) : [];
-    el.style.setProperty('--d', Math.min(sib.indexOf(el), 4) * 0.08 + 's');
+    const sib = [...el.parentElement.children].filter(x => x.classList.contains('rv'));
+    el.style.setProperty('--d', Math.min(sib.indexOf(el), 5) * 0.07 + 's');
     io.observe(el);
   });
 
-  // Ответ в примере на первом экране появляется слово за словом, один раз
-  const ans = $('.sheet__answer');
-  if (ans && !reduce && !touch) {
-    ans.innerHTML = ans.textContent.split(' ').map(w => `<span class="w">${esc(w)}</span>`).join(' ');
-    const ws = $$('.w', ans);
-    setTimeout(() => ws.forEach((w, i) => setTimeout(() => w.classList.add('on'), i * 55)), 1100);
-  }
-
-  // Кнопка бота в Telegram в углу экрана: появляется после первого экрана, прячется на финальном блоке
+  // Кнопка Telegram внизу: после первого экрана, кроме финала и подвала
   const dock = $('.dock');
   if (dock) {
-    const st = { hero: true, cat: false, fin: false };
-    const upd = () => { const on = !st.hero && !st.fin; dock.classList.toggle('show', on); };
+    const st = { hero: true, fin: false, ftr: false };
+    const upd = () => dock.classList.toggle('show', !st.hero && !st.fin && !st.ftr);
     const watch = (sel, key) => { const el = $(sel); if (el) new IntersectionObserver(([e]) => { st[key] = e.isIntersecting; upd(); }).observe(el); };
-    watch('.hero', 'hero'); watch('.catalog', 'cat'); watch('.final', 'fin');
+    watch('.hero', 'hero'); watch('.final', 'fin'); watch('.ftr', 'ftr');
   }
+
+  // Активный пункт меню
+  const navA = $$('.nav a');
+  const secs = navA.map(a => $(a.getAttribute('href')));
+  addEventListener('scroll', () => {
+    let cur = -1; secs.forEach((s, i) => { if (s && s.getBoundingClientRect().top < innerHeight * .4) cur = i; });
+    navA.forEach((a, i) => a.classList.toggle('on', i === cur));
+  }, { passive: true });
 })();

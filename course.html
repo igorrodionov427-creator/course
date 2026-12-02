@@ -2,96 +2,235 @@
 <html lang="ru">
 <head>
   <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <title>Курс | ИИ просто</title>
   <meta name="description" content="Курс по нейросетям от проекта «ИИ просто».">
-  <meta name="theme-color" content="#F8F7F3">
+  <meta name="theme-color" content="#F3F2ED">
   <link rel="icon" href="assets/img/logo-mark.svg" type="image/svg+xml">
-  <link rel="stylesheet" href="assets/css/fonts.css?v=23">
-  <link rel="stylesheet" href="assets/css/styles.css?v=23">
+  <link rel="preload" href="assets/fonts/Manrope-800-cyrillic.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="assets/css/fonts.css?v=30">
+  <link rel="stylesheet" href="assets/css/styles.css?v=30">
   <style>
-    .cp { padding: 40px 0 112px }
-    .cp__back { display: inline-flex; gap: 8px; align-items: center; color: var(--muted); text-decoration: none; font-size: 16px; margin-bottom: 40px }
-    .cp__back:hover { color: var(--graphite) }
-    .cp__grid { display: grid; grid-template-columns: repeat(12, 1fr); gap: var(--gut); align-items: start }
-    .cp__main { grid-column: 1 / span 7 }
-    .cp__side { grid-column: 9 / span 4; position: sticky; top: 100px; display: flex; flex-direction: column; gap: 22px }
-    .cp__side .cover { aspect-ratio: 4/3 }
-    .cp__kind { font-size: 10.5px; font-weight: 600; letter-spacing: .24em; text-transform: uppercase; color: var(--muted); margin-bottom: 18px }
-    .cp h1 { font: 400 clamp(40px, 4.6vw, 64px)/1.04 var(--serif); letter-spacing: -.01em }
-    .cp__lead { font-size: 16px; line-height: 1.75; margin-top: 22px; max-width: 32em }
-    .cp h2 { font: 400 30px/1.1 var(--serif); margin: 64px 0 12px }
-    .cp__learn li { display: grid; grid-template-columns: 44px 1fr; padding: 16px 0; border-bottom: 1px solid var(--line); font-size: 15px }
-    .cp__learn li:first-child { border-top: 1px solid var(--graphite) }
-    .cp__learn span { font: italic 500 26px/1 'Cormorant Garamond', Georgia, serif; color: var(--taupe-ink) }
-    .cp__facts { display: grid; gap: 0; border-top: 1px solid var(--graphite) }
-    .cp__facts div { display: flex; justify-content: space-between; gap: 16px; padding: 12px 0; border-bottom: 1px solid var(--line); font-size: 13.5px }
-    .cp__facts dt { color: var(--muted) }
-    .cp__facts dd { text-align: right; font-weight: 500 }
-    .cp__side .price { font: 400 40px/1 var(--serif) }
-    .cp__note { font-size: 14px; color: var(--muted) }
-    .cp__more { display: grid; grid-template-columns: 1fr 1fr; gap: var(--gut); margin-top: 24px }
-    .cp__empty { padding: 96px 0; max-width: 640px }
-    @media (max-width: 900px) { .cp__main, .cp__side { grid-column: 1 / -1 } .cp__side { position: static; margin-top: 40px } }
-    @media (max-width: 640px) { .cp__more { grid-template-columns: 1fr } .cp__side .btn { width: 100% } }
+    .cp { padding: 116px 0 clamp(80px, 9vw, 120px) }
+    .cp__crumbs { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; font-size: 14px; color: var(--muted); margin-bottom: 28px }
+    .cp__crumbs a { display: inline-flex; align-items: center; gap: 6px; color: var(--ink); font-weight: 600 }
+    .cp__crumbs a:hover { text-decoration: underline; text-decoration-color: var(--lime); text-decoration-thickness: 2px; text-underline-offset: 3px }
+    .cp__crumbs .i { width: 16px; height: 16px }
+    .cp__hero { display: grid; grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); gap: 16px }
+    .cp__intro { border-radius: var(--r-xl); background: var(--card); padding: clamp(28px, 4vw, 56px); display: flex; flex-direction: column }
+    .cp__intro h1 { font-size: clamp(36px, 4.6vw, 66px); font-weight: 800; letter-spacing: -.05em; line-height: .98; margin-top: 22px; text-wrap: balance }
+    .cp__lead { margin-top: 20px; font-size: clamp(17px, 1.4vw, 19px); line-height: 1.55; max-width: 32em }
+    .cp__meta { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; margin-top: 32px }
+    .cp__meta div { padding: 16px; border-radius: var(--r-m); background: var(--bg) }
+    .cp__meta dt { font: 600 11.5px/1 var(--text); letter-spacing: .1em; text-transform: uppercase; color: var(--muted); margin-bottom: 8px }
+    .cp__meta dd { font: 600 15px/1.35 var(--text); color: var(--ink) }
+    .cp__buy { margin-top: auto; padding-top: 32px; display: flex; flex-wrap: wrap; align-items: center; gap: 12px 20px }
+    .cp__buy .price { font-size: 44px }
+    .cp__btns { display: flex; flex-wrap: wrap; gap: 10px }
+    .cp__note { margin-top: 16px; font-size: 14px; color: var(--muted); max-width: 40em }
+    .cp__vis { position: relative; border-radius: var(--r-xl); background: var(--dark); display: grid; place-items: center; padding: 56px 40px; overflow: hidden; min-height: 520px }
+    .cp__vis::before { content: ""; position: absolute; width: 90%; aspect-ratio: 1; border-radius: 50%; background: radial-gradient(closest-side, rgba(210, 243, 76, .28), transparent) }
+    .cp__vis .book { position: relative; width: min(320px, 78%); border-radius: 12px; box-shadow: 0 40px 70px -30px #000; transform: rotate(-3deg); transition: transform .8s var(--spring) }
+    .cp__vis:hover .book { transform: rotate(0) translateY(-6px) }
+    .cp__sticker { position: absolute; z-index: 2; top: 24px; right: 24px; display: grid; place-items: center; text-align: center; width: 104px; height: 104px; border-radius: 50%; background: var(--lime); color: var(--ink); font: 800 19px/1.05 var(--display); letter-spacing: -.03em; transform: rotate(10deg) }
+    .cp__sec { margin-top: clamp(64px, 8vw, 110px) }
+    .cp__sec > h2 { font-size: clamp(32px, 3.8vw, 54px); font-weight: 800; letter-spacing: -.045em; margin-bottom: 28px }
+    .cp__sec > h2 .mute { color: #A3A39E }
+    .learn { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 16px }
+    .learn li { border-radius: var(--r-l); background: var(--card); padding: 24px; display: flex; flex-direction: column; gap: 28px; min-height: 180px; font: 700 18px/1.3 var(--display); letter-spacing: -.02em; color: var(--ink) }
+    .learn li span { display: grid; place-items: center; width: 40px; height: 40px; border-radius: 12px; background: var(--lime); font: 800 15px/1 var(--display) }
+    .learn li:nth-child(4n+2) { background: var(--lilac) } .learn li:nth-child(4n+3) { background: var(--sky) } .learn li:nth-child(4n) { background: var(--sand) }
+    .prog { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0 40px; counter-reset: p; border-radius: var(--r-xl); background: var(--card); padding: 16px clamp(20px, 3vw, 40px) }
+    .prog li { counter-increment: p; display: grid; grid-template-columns: 52px 1fr; align-items: baseline; padding: 18px 0; border-bottom: 1px solid var(--line); font: 600 16.5px/1.4 var(--text); color: var(--ink) }
+    .prog li::before { content: counter(p, decimal-leading-zero); font: 800 15px/1 var(--display); color: var(--muted) }
+    .prog li em { font-style: normal; display: inline-block; margin-right: 8px; padding: 3px 9px; border-radius: 999px; background: var(--lime); font-size: 12.5px; vertical-align: 2px }
+    .cp__duo { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 16px }
+    .cp__more { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px }
+    .cp__empty { padding: 120px 0; max-width: 640px }
+    .cp__empty h1 { font-size: 56px; font-weight: 800; letter-spacing: -.05em }
+    .buybar { position: fixed; left: 10px; right: 10px; bottom: 10px; z-index: 40; display: none; align-items: center; justify-content: space-between; gap: 12px; padding: 8px 8px 8px 20px; border-radius: 999px; background: var(--ink); color: var(--bg); box-shadow: 0 16px 34px -12px rgba(0, 0, 0, .5); transform: translateY(130%); transition: transform .5s var(--ease) }
+    .buybar.show { transform: none }
+    .buybar .price { color: var(--bg); font-size: 22px }
+    @media (max-width: 1024px) {
+      .cp__hero, .cp__duo { grid-template-columns: minmax(0, 1fr) }
+      .cp__vis { min-height: 420px; order: -1 }
+      .learn { grid-template-columns: repeat(2, minmax(0, 1fr)) }
+    }
+    @media (max-width: 720px) {
+      .cp { padding-top: 92px }
+      .cp__vis { min-height: 0; padding: 40px 24px }
+      .cp__vis .book { width: 200px }
+      .cp__sticker { width: 80px; height: 80px; font-size: 15px; top: 16px; right: 16px }
+      .cp__meta { grid-template-columns: 1fr }
+      .cp__btns, .cp__btns .btn { width: 100% }
+      .learn { grid-template-columns: 1fr }
+      .learn li { min-height: 0; flex-direction: row; align-items: center; gap: 16px; font-size: 16.5px; padding: 18px }
+      .learn li span { flex: none }
+      .prog { grid-template-columns: 1fr; padding: 8px 18px }
+      .prog li { grid-template-columns: 40px 1fr; font-size: 15.5px; padding: 15px 0 }
+      .cp__more { grid-template-columns: 1fr }
+      .buybar { display: flex }
+      .ftr { padding-bottom: 96px }
+    }
   </style>
 </head>
 <body>
-<header class="hdr">
-  <div class="wrap hdr__in">
-    <a class="logo" href="index.html" aria-label="ИИ просто, на главную">
-      <svg class="logo__mark" viewBox="0 0 56 48" aria-hidden="true"><path d="M8 2h40a6 6 0 0 1 6 6v22a6 6 0 0 1-6 6H24l-11 9v-9H8a6 6 0 0 1-6-6V8a6 6 0 0 1 6-6z"/><text x="28" y="26.5" text-anchor="middle">ИИ</text></svg>
-      <span class="logo__word">просто</span>
-    </a>
-    <nav class="nav" aria-label="Основное меню" style="display:flex"><a href="index.html#catalog">Каталог</a><a href="index.html#faq">Вопросы</a></nav>
+<a class="skip" href="#main">Перейти к содержанию</a>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="i-go" viewBox="0 0 24 24"><path d="M5 12h14M12 5l7 7-7 7"/></symbol>
+  <symbol id="i-back" viewBox="0 0 24 24"><path d="M19 12H5M12 19l-7-7 7-7"/></symbol>
+  <symbol id="i-out" viewBox="0 0 24 24"><path d="M7 7h10v10M7 17 17 7"/></symbol>
+  <symbol id="i-check" viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5"/></symbol>
+  <symbol id="i-down" viewBox="0 0 24 24"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4M7 10l5 5 5-5M12 15V3"/></symbol>
+  <symbol id="i-zoom" viewBox="0 0 24 24"><path d="M15 3h6v6M9 21H3v-6M21 3l-7 7M3 21l7-7"/></symbol>
+  <symbol id="i-spark" viewBox="0 0 24 24"><path d="M12 3l1.9 5.1L19 10l-5.1 1.9L12 17l-1.9-5.1L5 10l5.1-1.9zM19 15v4M17 17h4"/></symbol>
+  <symbol id="i-brief" viewBox="0 0 24 24"><rect x="2" y="7" width="20" height="14" rx="2"/><path d="M16 21V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16"/></symbol>
+  <symbol id="i-laptop" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="12" rx="2"/><path d="M2 20h20"/></symbol>
+  <symbol id="i-sprout" viewBox="0 0 24 24"><path d="M7 20h10M12 20v-8M12 12c0-4 3-7 8-7 0 5-3 7-8 7zM12 14c0-3-2-5-6-5 0 3 2 5 6 5z"/></symbol>
+  <symbol id="i-palette" viewBox="0 0 24 24"><path d="M12 22a10 10 0 1 1 10-10c0 2.8-2.2 4-4 4h-2a2 2 0 0 0-1.5 3.3A1.7 1.7 0 0 1 12 22z"/><circle cx="7.5" cy="11" r="1"/><circle cx="10.5" cy="7" r="1"/><circle cx="15.5" cy="8" r="1"/></symbol>
+  <symbol id="i-home" viewBox="0 0 24 24"><path d="M3 10.5 12 3l9 7.5M5 9v11h14V9"/></symbol>
+  <symbol id="i-book" viewBox="0 0 24 24"><path d="M2 4h6a4 4 0 0 1 4 4v13a3 3 0 0 0-3-3H2zM22 4h-6a4 4 0 0 0-4 4v13a3 3 0 0 1 3-3h7z"/></symbol>
+  <symbol id="i-copy" viewBox="0 0 24 24"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></symbol>
+  <symbol id="i-clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></symbol>
+  <symbol id="i-phone" viewBox="0 0 24 24"><rect x="6" y="2" width="12" height="20" rx="2.5"/><path d="M12 18h.01"/></symbol>
+  <symbol id="i-cam" viewBox="0 0 24 24"><rect x="2" y="6" width="14" height="12" rx="2"/><path d="m22 8-6 4 6 4z"/></symbol>
+  <symbol id="i-chat" viewBox="0 0 24 24"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></symbol>
+  <symbol id="i-inbox" viewBox="0 0 24 24"><path d="M22 12h-6l-2 3h-4l-2-3H2M5.5 5.1 2 12v6a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2v-6l-3.5-6.9A2 2 0 0 0 16.8 4H7.2a2 2 0 0 0-1.7 1.1z"/></symbol>
+  <symbol id="i-table" viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M3 9h18M3 15h18M12 3v18"/></symbol>
+  <symbol id="i-bolt" viewBox="0 0 24 24"><path d="M13 2 3 14h9l-1 8 10-12h-9z"/></symbol>
+  <symbol id="i-tg" viewBox="0 0 24 24"><path d="M21.2 4.3 2.9 11.4c-1.2.5-1.2 1.2-.2 1.5l4.7 1.5 1.8 5.5c.2.6.4.8.9.8.4 0 .6-.2.9-.5l2.3-2.2 4.7 3.5c.9.5 1.5.2 1.7-.8l3.1-14.6c.3-1.3-.5-1.9-1.6-1.3zM9.6 14.1l8.8-5.6c.4-.3.8-.1.5.2l-7.5 6.8-.3 3.2z" class="i--fill" style="fill:currentColor;stroke:none"/></symbol>
+</svg>
+
+<header class="hdr" id="top">
+  <div class="hdr__in">
+    <a class="logo" href="index.html" aria-label="ИИ просто, на главную"><span class="logo__mark" aria-hidden="true">ИИ</span>просто</a>
+    <nav class="nav" aria-label="Основное меню">
+      <a href="index.html#skills">Возможности</a>
+      <a href="index.html#for-whom">Для кого</a>
+      <a href="index.html#catalog">Курсы</a>
+      <a href="index.html#works">Работы</a>
+      <a href="index.html#how">Как учимся</a>
+      <a href="index.html#faq">Вопросы</a>
+    </nav>
+    <a class="hdr__tg" href="https://t.me/ii_prostoBot" target="_blank" rel="noopener" data-contact="bot" aria-label="Бот «ИИ просто» в Telegram" title="Бот в Telegram"><svg class="i"><use href="#i-tg"/></svg></a>
+    <a class="btn btn--lime btn--sm hdr__cta" href="index.html#catalog">Все курсы</a>
+    <button class="burger" type="button" aria-label="Открыть меню" aria-expanded="false" aria-controls="mnav"><span></span><span></span></button>
   </div>
 </header>
-<main class="cp"><div class="wrap" id="cp"></div></main>
-<footer class="ftr"><div class="wrap ftr__bottom" style="margin-top:0;border:0">© <span class="js-year"></span> ИИ просто. <a href="privacy.html">Политика конфиденциальности</a>, <a href="oferta.html">оферта</a></div></footer>
+<nav class="mnav" id="mnav" aria-label="Мобильное меню">
+  <a href="index.html#skills">Возможности</a><a href="index.html#for-whom">Для кого</a><a href="index.html#catalog">Курсы</a><a href="index.html#works">Работы</a><a href="index.html#how">Как учимся</a><a href="index.html#faq">Вопросы</a>
+  <a class="btn btn--dark" href="https://t.me/ii_prostoBot" target="_blank" rel="noopener" data-contact="bot"><svg class="i"><use href="#i-tg"/></svg>Купить курс в Telegram</a>
+</nav>
 
-<script src="assets/js/lucide.min.js"></script>
-<script src="assets/js/data.js?v=23"></script>
+<main class="cp" id="main"><div class="wrap" id="cp"></div></main>
+
+<footer class="ftr">
+  <div class="wrap">
+    <div class="ftr__top">
+      <div class="ftr__brand">
+        <a class="logo" href="index.html" aria-label="ИИ просто, на главную"><span class="logo__mark" aria-hidden="true">ИИ</span>просто</a>
+        <p>Курсы по нейросетям человеческим языком: для работы, творчества, бизнеса и жизни.</p>
+        <a class="btn btn--lime btn--sm" href="https://t.me/ii_prostoBot" data-contact="bot" target="_blank" rel="noopener"><svg class="i"><use href="#i-tg"/></svg>Бот @ii_prostoBot</a>
+      </div>
+      <div class="ftr__col"><b>Обучение</b><a href="index.html#skills">Что умеет ИИ</a><a href="index.html#for-whom">Для кого</a><a href="index.html#how">Как учимся</a><a href="index.html#works">Работы</a><a href="index.html#faq">Вопросы</a></div>
+      <div class="ftr__col"><b>Курсы</b><a href="index.html#sec-start">С чего начать</a><a href="index.html#sec-work">Работа и бизнес</a><a href="index.html#sec-create">Творчество</a><a href="index.html#sec-pro">Продвинутым</a><a href="course.html?id=free-start">Бесплатный курс</a></div>
+      <div class="ftr__col"><b>Связь</b><a href="#" data-contact="bot">Купить курс в боте</a><a href="#" data-contact="order">Написать нам</a><a href="#" data-contact="email"></a><a href="#" data-contact="telegram">Telegram-канал</a><a href="#" data-contact="vk">ВКонтакте</a><a href="#" data-contact="tiktok">TikTok</a></div>
+      <div class="ftr__col"><b>Документы</b><a href="privacy.html">Политика конфиденциальности</a><a href="oferta.html">Публичная оферта</a></div>
+    </div>
+    <div class="ftr__word" aria-hidden="true">ИИ <span>просто</span></div>
+    <div class="ftr__bottom"><span>© <span class="js-year"></span> ИИ просто</span><a href="#top">Наверх ↑</a></div>
+  </div>
+</footer>
+
+<div class="buybar" id="buybar"></div>
+
+<script src="assets/js/data.js?v=30"></script>
 <script>
 (function () {
   const S = window.SITE, root = document.getElementById('cp');
+  const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)];
   const esc = s => String(s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
-  const rub = n => n === 0 ? 'Бесплатно' : n.toLocaleString('ru-RU').replace(/ /g, ' ') + ' ₽';
-  document.querySelector('.js-year').textContent = new Date().getFullYear();
-  const c = S.COURSES.find(x => x.id === new URLSearchParams(location.search).get('id'));
+  const rub = n => n === 0 ? 'Бесплатно' : n.toLocaleString('ru-RU').replace(/\s/g, ' ') + ' ₽';
+  const ico = n => `<svg class="i"><use href="#i-${n}"/></svg>`;
+  const byId = id => S.COURSES.find(c => c.id === id);
+  const book = (c, alt) => `<span class="book"${alt ? ` role="img" aria-label="Обложка курса «${esc(c.title)}»"` : ''}><img src="${esc(c.photo)}" alt="" loading="lazy" width="855" height="1200"><span class="book__top"><span>${esc(S.KIND_LABEL[c.kind] || '')}</span><b>${c.price === 0 ? 'Бесплатно' : esc(c.topic || '')}</b></span><span class="book__title">${esc(c.title)}</span></span>`;
+  const card = c => `<a class="prod" href="course.html?id=${encodeURIComponent(c.id)}" aria-label="${esc(c.title)}: подробнее">
+      <div class="prod__cover">${book(c)}</div>
+      <div class="prod__body">
+        <div class="prod__tags"><span class="pill ${c.price === 0 ? 'pill--lime' : ''}">${esc(S.KIND_LABEL[c.kind] || '')}</span><span class="pill">${ico('bolt')}${esc(c.level)}</span></div>
+        <h3 class="prod__title">${esc(c.title)}</h3>
+        <p class="prod__short">${esc(c.short)}</p>
+        <ul class="prod__learn">${(c.learn || []).slice(0, 3).map(l => `<li>${ico('check')}${esc(l)}</li>`).join('')}</ul>
+        <div class="prod__foot"><span class="price">${rub(c.price)}</span><span class="prod__go">Подробнее<span>${ico('go')}</span></span></div>
+      </div></a>`;
+
+  // Контакты, год, шапка, меню
+  $$('[data-contact]').forEach(a => { const k = a.dataset.contact, v = S.CONTACTS[k]; if (!v) { a.remove(); return; } if (k === 'email') { a.href = 'mailto:' + v; a.textContent = v; } else { a.href = v; a.target = '_blank'; a.rel = 'noopener'; } });
+  $$('.js-year').forEach(y => y.textContent = new Date().getFullYear());
+  const hdr = $('.hdr'); const onS = () => hdr.classList.toggle('scrolled', scrollY > 8); addEventListener('scroll', onS, { passive: true }); onS();
+  const burger = $('.burger');
+  const setMenu = open => { document.body.classList.toggle('nav-open', open); burger.setAttribute('aria-expanded', open); burger.setAttribute('aria-label', open ? 'Закрыть меню' : 'Открыть меню'); };
+  burger.addEventListener('click', () => setMenu(!document.body.classList.contains('nav-open')));
+  $$('.mnav a').forEach(a => a.addEventListener('click', () => setMenu(false)));
+  addEventListener('keydown', e => { if (e.key === 'Escape') setMenu(false); });
+
+  const c = byId(new URLSearchParams(location.search).get('id'));
   if (!c) {
-    root.innerHTML = '<div class="cp__empty"><h1>Курс не найден</h1><p class="cp__lead">Ссылка устарела или курс сняли с продажи.</p><p style="margin-top:32px"><a class="btn btn--dark" href="index.html#catalog">Открыть каталог</a></p></div>';
-  } else {
-    document.title = c.title + ' | ИИ просто';
-    document.querySelector('meta[name=description]').content = c.short;
-    const tone = (c.cover && c.cover.tone) || 'paper';
-    const more = S.COURSES.filter(x => x.id !== c.id && x.kind === c.kind).concat(S.COURSES.filter(x => x.id !== c.id && x.kind !== c.kind)).slice(0, 2);
-    const facts = [['Для кого', c.forWhom], ['Формат', c.format], ['Сложность', c.level]];
-    root.innerHTML = `
-      <a class="cp__back" href="index.html#catalog"><i data-lucide="arrow-left"></i>Каталог</a>
-      <div class="cp__grid">
-        <div class="cp__main">
-          <p class="cp__kind">${esc(S.KIND_LABEL[c.kind] || '')}, ${esc(c.topic || '')}</p>
-          <h1>${esc(c.title)}</h1>
-          <p class="cp__lead">${esc(c.short)}</p>
-          <h2>Чему вы научитесь</h2>
-          <ol class="cp__learn">${c.learn.map((l, i) => `<li><span>${i + 1}</span>${esc(l)}</li>`).join('')}</ol>
-          <h2>Программа по урокам</h2>
-          ${c.program ? `<ol class="cp__learn">${c.program.map((l, i) => `<li><span>${i + 1}</span>${esc(l)}</li>`).join('')}</ol>` : ''}
-          ${more.length ? `<h2>Посмотрите также</h2><div class="cp__more">${more.map(o => `<a class="prod" href="course.html?id=${encodeURIComponent(o.id)}"><div class="cover tone-${(o.cover && o.cover.tone) || 'paper'}${o.photo ? ' has-photo' : ''}" style="aspect-ratio:16/10">${o.photo ? `<img src="${esc(o.photo)}" alt="" loading="lazy">` : ''}<div class="cover__top"><span>${esc(S.KIND_LABEL[o.kind] || '')}</span><span>${esc(o.topic || '')}</span></div><p class="cover__title">${esc(o.title)}</p></div><div class="prod__foot"><span class="price">${rub(o.price)}</span><span class="prod__go">Смотреть курс <i data-lucide="arrow-right"></i></span></div></a>`).join('')}</div>` : ''}
-        </div>
-        <aside class="cp__side" aria-label="Запись на курс">
-          <div class="cover tone-${tone}${c.photo ? ' has-photo' : ''}">${c.photo ? `<img src="${esc(c.photo)}" alt="">` : ''}<div class="cover__top"><span>${esc(S.KIND_LABEL[c.kind] || '')}</span><span>${esc(c.topic || '')}</span></div><p class="cover__title">${esc(c.title)}</p></div>
-          <span class="price">${c.priceFrom ? '<small>от </small>' : ''}${rub(c.price)}</span>
-          <dl class="cp__facts">${facts.map(([k, v]) => `<div><dt>${k}</dt><dd>${esc(v)}</dd></div>`).join('')}</dl>
-          ${c.free ? `<a class="btn btn--dark" href="${esc(c.file)}" download>Скачать PDF бесплатно</a>
-          <a class="btn btn--line" href="${esc(c.checkoutUrl)}" target="_blank" rel="noopener">Получить в Telegram</a>` : `<a class="btn btn--dark" href="${esc(c.checkoutUrl || S.CONTACTS.bot + '?start=c_' + encodeURIComponent(c.id))}" target="_blank" rel="noopener">Купить в Telegram</a>`}
-          <div class="cp__upsell"><b>Добавьте консультацию, ${rub(S.PERSONAL.price)} за час</b><span>Созвон, на котором доделаем всё, что не получилось самому: настроим сервисы у вас на экране и ответим на вопросы по курсу.</span><a href="${esc(S.PERSONAL.checkoutUrl)}" target="_blank" rel="noopener">Записаться <i data-lucide="arrow-right"></i></a></div>
-          <a class="btn btn--line" href="${esc(S.CONTACTS.order)}" target="_blank" rel="noopener">Задать вопрос</a>
-          <p class="cp__note">${c.free ? 'Курс бесплатный: скачайте PDF здесь или получите его вместе с краткой версией в Telegram-боте @ii_prostoBot.' : 'Курс откроется в нашем Telegram-боте @ii_prostoBot. Оплата картой через ЮMoney, материалы бот пришлёт сразу после оплаты.'}</p>
-        </aside>
-      </div>`;
+    root.innerHTML = '<div class="cp__empty"><h1>Курс не найден</h1><p class="lead" style="margin-top:16px">Ссылка устарела или курс сняли с продажи.</p><p style="margin-top:32px"><a class="btn btn--lime" href="index.html#catalog">Открыть каталог</a></p></div>';
+    return;
   }
-  lucide.createIcons();
+  document.title = c.title + ' | ИИ просто';
+  $('meta[name=description]').content = c.short;
+  const sec = S.SECTIONS.find(g => g.ids.includes(c.id));
+  const buyUrl = c.checkoutUrl || (S.CONTACTS.bot + '?start=c_' + encodeURIComponent(c.id));
+  const sameSec = sec ? sec.ids.filter(id => id !== c.id && id !== 'free-start').map(byId).filter(Boolean) : [];
+  const more = sameSec.concat(S.COURSES.filter(x => x.id !== c.id && x.id !== 'free-start' && !sameSec.includes(x))).slice(0, 2);
+  const P = S.PERSONAL, B = S.BUNDLE;
+  const btns = c.free
+    ? `<a class="btn btn--lime" href="${esc(c.file)}" download>${ico('down')}Скачать PDF бесплатно</a><a class="btn btn--ghost" href="${esc(buyUrl)}" target="_blank" rel="noopener">${ico('tg')}Получить в Telegram</a>`
+    : `<a class="btn btn--lime" href="${esc(buyUrl)}" target="_blank" rel="noopener">${ico('tg')}Купить в Telegram</a><a class="btn btn--ghost" href="${esc(S.CONTACTS.order)}" target="_blank" rel="noopener">Задать вопрос</a>`;
+  const progItem = l => { const m = l.match(/^(Пошагово|Как сделать идеально):\s*(.*)$/); return m ? `<li><span><em>${m[1] === 'Пошагово' ? 'Пошагово' : 'На максимум'}</em>${esc(m[2])}</span></li>` : `<li><span>${esc(l)}</span></li>`; };
+
+  root.innerHTML = `
+    <nav class="cp__crumbs" aria-label="Навигация"><a href="index.html#catalog">${ico('back')}Каталог</a>${sec ? `<span>/</span><a href="index.html#sec-${sec.id}">${esc(sec.title)}</a>` : ''}</nav>
+    <section class="cp__hero">
+      <div class="cp__intro">
+        <div class="prod__tags"><span class="pill ${c.free ? 'pill--lime' : ''}">${esc(S.KIND_LABEL[c.kind] || '')}</span><span class="pill">${ico('bolt')}${esc(c.level)}</span>${c.badge ? `<span class="pill pill--dark">${esc(c.badge)}</span>` : ''}</div>
+        <h1>${esc(c.title)}</h1>
+        <p class="cp__lead">${esc(c.short)}</p>
+        <dl class="cp__meta"><div><dt>Для кого</dt><dd>${esc(c.forWhom)}</dd></div><div><dt>Формат</dt><dd>${esc(c.format)}</dd></div><div><dt>Объём</dt><dd>${esc(c.duration || '')}${c.program ? `, ${c.program.length} глав` : ''}</dd></div></dl>
+        <div class="cp__buy"><span class="price">${c.priceFrom ? '<small>от </small>' : ''}${rub(c.price)}</span><div class="cp__btns">${btns}</div></div>
+        <p class="cp__note">${c.free ? 'Курс бесплатный: скачайте PDF здесь или получите его вместе с краткой версией в Telegram-боте @ii_prostoBot.' : 'Курс откроется в нашем Telegram-боте @ii_prostoBot. Оплата картой через ЮMoney, материалы бот пришлёт сразу после оплаты.'}</p>
+      </div>
+      <div class="cp__vis"><span class="cp__sticker">${c.free ? '0 ₽' : 'PDF<br>+ кратко'}</span>${book(c, true)}</div>
+    </section>
+
+    <section class="cp__sec"><h2>Чему вы <span class="mute">научитесь</span></h2>
+      <ol class="learn">${c.learn.map((l, i) => `<li><span>${i + 1}</span>${esc(l)}</li>`).join('')}</ol>
+    </section>
+
+    ${c.program ? `<section class="cp__sec"><h2>Программа <span class="mute">по главам</span></h2><ol class="prog">${c.program.map(progItem).join('')}</ol></section>` : ''}
+
+    <section class="cp__sec cp__duo">
+      <article class="deal deal--personal"><span class="pill pill--dark" style="align-self:flex-start">${ico('cam')}По видеосвязи</span><h3>Добавьте консультацию</h3><p>${esc(P.text)}</p>
+        <div class="deal__foot"><span class="price">${rub(P.price)} <small>${esc(P.unit)}</small></span><a class="btn btn--dark" href="${esc(P.checkoutUrl || S.CONTACTS.order)}" target="_blank" rel="noopener">Записаться</a></div></article>
+      <article class="deal deal--bundle"><span class="pill pill--lime" style="align-self:flex-start">Выгоднее всего</span><h3>${esc(B.title)}</h3><p>${esc(B.text)}</p>
+        <div class="deal__foot"><span class="price">${rub(B.price)}</span><a class="btn btn--lime" href="${esc(B.checkoutUrl || S.CONTACTS.bot)}" target="_blank" rel="noopener">${ico('tg')}Купить пакет</a></div></article>
+    </section>
+
+    <section class="cp__sec"><div class="buy" style="margin-top:0">
+      <div><span class="eyebrow">${c.free ? 'Бесплатно' : 'Покупка'}</span><h3 style="margin-top:12px">Как получить курс</h3></div>
+      <ol>${c.free
+        ? '<li><b>Скачайте PDF</b>Кнопка выше, без регистрации.</li><li><b>Или откройте бота</b>Бот пришлёт курс и краткую версию.</li><li><b>Попробуйте сразу</b>Первые пять задач получатся за вечер.</li>'
+        : '<li><b>Нажмите «Купить»</b>Откроется наш бот @ii_prostoBot с этим курсом.</li><li><b>Оплатите в боте</b>Картой через ЮMoney, прямо в Telegram.</li><li><b>Получите учебник</b>Бот сразу пришлёт PDF и краткую версию.</li>'}</ol>
+    </div></section>
+
+    ${more.length ? `<section class="cp__sec"><h2>Посмотрите <span class="mute">также</span></h2><div class="cp__more">${more.map(card).join('')}</div></section>` : ''}`;
+
+  // Кнопка покупки внизу на телефоне, когда основная ушла с экрана
+  const bar = $('#buybar');
+  bar.innerHTML = `<span class="price">${rub(c.price)}</span>${c.free ? `<a class="btn btn--lime btn--sm" href="${esc(c.file)}" download>${ico('down')}Скачать PDF</a>` : `<a class="btn btn--lime btn--sm" href="${esc(buyUrl)}" target="_blank" rel="noopener">${ico('tg')}Купить в Telegram</a>`}`;
+  new IntersectionObserver(([e]) => bar.classList.toggle('show', !e.isIntersecting && e.boundingClientRect.top < 0)).observe($('.cp__btns'));
 })();
 </script>
 </body>
