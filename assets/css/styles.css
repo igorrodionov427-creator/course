@@ -141,7 +141,14 @@ svg.lucide { width: 1em; height: 1em; stroke-width: 1.5; flex: none }
 .kind:hover, .kind[aria-selected="true"] { color: var(--ink) }
 .kind[aria-selected="true"]::after { right: 0 }
 .kind sup { font-size: 8.5px; margin-left: 3px; letter-spacing: 0 }
-.shelf { display: grid; grid-template-columns: repeat(12, 1fr); grid-auto-flow: dense; gap: 48px var(--gut); margin-top: 48px }
+.catalog__lead { max-width: 34em; font-size: 14.5px; color: var(--muted) }
+.shelf { margin-top: 56px; display: flex; flex-direction: column; gap: 88px }
+.shelf__head { display: flex; align-items: baseline; gap: 12px 40px; flex-wrap: wrap; padding-bottom: 18px; margin-bottom: 32px; border-bottom: 1px solid var(--line) }
+.shelf__head h3 { font: 400 clamp(26px, 2.4vw, 36px)/1.1 var(--serif) }
+.shelf__head p { font-size: 14px; color: var(--muted); max-width: 40em }
+.shelf__grid { display: grid; grid-template-columns: repeat(12, 1fr); gap: 48px var(--gut) }
+.deal__tip { grid-column: 1 / -1; display: flex; align-items: center; gap: 10px; font-size: 14px; color: var(--ink); background: var(--cream); padding: 16px 20px; max-width: none !important }
+.deal__tip svg { width: 18px; height: 18px; flex: none }
 .prod { min-width: 0; grid-column: span 4; display: flex; flex-direction: column; gap: 16px }
 .prod--feature { grid-column: span 6; grid-row: span 2 }
 .prod--feature .prod__info { flex: none }
@@ -349,7 +356,7 @@ svg.lucide { width: 1em; height: 1em; stroke-width: 1.5; flex: none }
   .hero__copy { grid-column: 1 / -1 }
   .sheet { grid-column: 1 / span 9 }
   .can__tabs { grid-column: 1 / span 5 } .can__panel { grid-column: 6 / span 7 }
-  .shelf { grid-template-columns: repeat(6, 1fr) }
+  .shelf__grid { grid-template-columns: repeat(6, 1fr) }
   .prod, .shelf.filtered .prod { grid-column: span 3 }
   .prod--feature { grid-column: span 6; grid-row: auto }
   .prod--feature .cover { min-height: 420px }
@@ -405,7 +412,9 @@ svg.lucide { width: 1em; height: 1em; stroke-width: 1.5; flex: none }
   .kinds { flex-wrap: nowrap; overflow-x: auto; width: calc(100% + var(--pad) * 2); margin: 0 calc(var(--pad) * -1); padding: 4px var(--pad); gap: 20px; scrollbar-width: none }
   .kinds::-webkit-scrollbar { display: none }
   .kind { white-space: nowrap }
-  .shelf { grid-template-columns: 1fr; gap: 44px }
+  .shelf { gap: 64px }
+  .shelf__grid { grid-template-columns: 1fr; gap: 44px }
+  .shelf__head { margin-bottom: 24px }
   .prod, .prod--feature, .prod--wide, .shelf.filtered .prod { grid-column: 1 / -1; grid-row: auto; flex-direction: column }
   .prod--wide .cover, .shelf.filtered .prod .cover { width: auto; aspect-ratio: 16/10; min-height: 0 }
   .cover { aspect-ratio: 16/10 }
@@ -514,3 +523,9 @@ svg.lucide { width: 1em; height: 1em; stroke-width: 1.5; flex: none }
 /* Примеры: ответы длиннее, строки ответа с переносами */
 .can__panel { min-height: 420px }
 .can__answer { white-space: pre-line }
+
+.cp__upsell { display: flex; flex-direction: column; gap: 6px; padding: 16px 18px; background: var(--cream); font-size: 13.5px; line-height: 1.45 }
+.cp__upsell b { font-weight: 600; color: var(--ink) }
+.cp__upsell span { color: var(--muted) }
+.cp__upsell a { display: inline-flex; align-items: center; gap: 6px; font-weight: 600; color: var(--ink); margin-top: 4px }
+.cp__upsell a svg { width: 15px; height: 15px }

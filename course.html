@@ -7,8 +7,8 @@
   <meta name="description" content="Курс по нейросетям от проекта «ИИ просто».">
   <meta name="theme-color" content="#F8F7F3">
   <link rel="icon" href="assets/img/logo-mark.svg" type="image/svg+xml">
-  <link rel="stylesheet" href="assets/css/fonts.css?v=20">
-  <link rel="stylesheet" href="assets/css/styles.css?v=20">
+  <link rel="stylesheet" href="assets/css/fonts.css?v=23">
+  <link rel="stylesheet" href="assets/css/styles.css?v=23">
   <style>
     .cp { padding: 40px 0 112px }
     .cp__back { display: inline-flex; gap: 8px; align-items: center; color: var(--muted); text-decoration: none; font-size: 16px; margin-bottom: 40px }
@@ -50,12 +50,12 @@
 <footer class="ftr"><div class="wrap ftr__bottom" style="margin-top:0;border:0">© <span class="js-year"></span> ИИ просто. <a href="privacy.html">Политика конфиденциальности</a>, <a href="oferta.html">оферта</a></div></footer>
 
 <script src="assets/js/lucide.min.js"></script>
-<script src="assets/js/data.js?v=20"></script>
+<script src="assets/js/data.js?v=23"></script>
 <script>
 (function () {
   const S = window.SITE, root = document.getElementById('cp');
   const esc = s => String(s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
-  const rub = n => n.toLocaleString('ru-RU').replace(/ /g, ' ') + ' ₽';
+  const rub = n => n === 0 ? 'Бесплатно' : n.toLocaleString('ru-RU').replace(/ /g, ' ') + ' ₽';
   document.querySelector('.js-year').textContent = new Date().getFullYear();
   const c = S.COURSES.find(x => x.id === new URLSearchParams(location.search).get('id'));
   if (!c) {
@@ -76,16 +76,18 @@
           <h2>Чему вы научитесь</h2>
           <ol class="cp__learn">${c.learn.map((l, i) => `<li><span>${i + 1}</span>${esc(l)}</li>`).join('')}</ol>
           <h2>Программа по урокам</h2>
-          <p style="color:var(--gray-ink)">Подробную программу мы опубликуем здесь перед стартом продаж.</p>
+          ${c.program ? `<ol class="cp__learn">${c.program.map((l, i) => `<li><span>${i + 1}</span>${esc(l)}</li>`).join('')}</ol>` : ''}
           ${more.length ? `<h2>Посмотрите также</h2><div class="cp__more">${more.map(o => `<a class="prod" href="course.html?id=${encodeURIComponent(o.id)}"><div class="cover tone-${(o.cover && o.cover.tone) || 'paper'}${o.photo ? ' has-photo' : ''}" style="aspect-ratio:16/10">${o.photo ? `<img src="${esc(o.photo)}" alt="" loading="lazy">` : ''}<div class="cover__top"><span>${esc(S.KIND_LABEL[o.kind] || '')}</span><span>${esc(o.topic || '')}</span></div><p class="cover__title">${esc(o.title)}</p></div><div class="prod__foot"><span class="price">${rub(o.price)}</span><span class="prod__go">Смотреть курс <i data-lucide="arrow-right"></i></span></div></a>`).join('')}</div>` : ''}
         </div>
         <aside class="cp__side" aria-label="Запись на курс">
           <div class="cover tone-${tone}${c.photo ? ' has-photo' : ''}">${c.photo ? `<img src="${esc(c.photo)}" alt="">` : ''}<div class="cover__top"><span>${esc(S.KIND_LABEL[c.kind] || '')}</span><span>${esc(c.topic || '')}</span></div><p class="cover__title">${esc(c.title)}</p></div>
           <span class="price">${c.priceFrom ? '<small>от </small>' : ''}${rub(c.price)}</span>
           <dl class="cp__facts">${facts.map(([k, v]) => `<div><dt>${k}</dt><dd>${esc(v)}</dd></div>`).join('')}</dl>
-          <a class="btn btn--dark" href="${esc(c.checkoutUrl || S.CONTACTS.bot + '?start=c_' + encodeURIComponent(c.id))}" target="_blank" rel="noopener">Купить в Telegram</a>
+          ${c.free ? `<a class="btn btn--dark" href="${esc(c.file)}" download>Скачать PDF бесплатно</a>
+          <a class="btn btn--line" href="${esc(c.checkoutUrl)}" target="_blank" rel="noopener">Получить в Telegram</a>` : `<a class="btn btn--dark" href="${esc(c.checkoutUrl || S.CONTACTS.bot + '?start=c_' + encodeURIComponent(c.id))}" target="_blank" rel="noopener">Купить в Telegram</a>`}
+          <div class="cp__upsell"><b>Добавьте консультацию, ${rub(S.PERSONAL.price)} за час</b><span>Созвон, на котором доделаем всё, что не получилось самому: настроим сервисы у вас на экране и ответим на вопросы по курсу.</span><a href="${esc(S.PERSONAL.checkoutUrl)}" target="_blank" rel="noopener">Записаться <i data-lucide="arrow-right"></i></a></div>
           <a class="btn btn--line" href="${esc(S.CONTACTS.order)}" target="_blank" rel="noopener">Задать вопрос</a>
-          <p class="cp__note">Курс откроется в нашем Telegram-боте @ii_prostoBot. Оплата картой через ЮMoney, материалы бот пришлёт сразу после оплаты.</p>
+          <p class="cp__note">${c.free ? 'Курс бесплатный: скачайте PDF здесь или получите его вместе с краткой версией в Telegram-боте @ii_prostoBot.' : 'Курс откроется в нашем Telegram-боте @ii_prostoBot. Оплата картой через ЮMoney, материалы бот пришлёт сразу после оплаты.'}</p>
         </aside>
       </div>`;
   }

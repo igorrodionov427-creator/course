@@ -4,7 +4,7 @@
   const $ = (s, r = document) => r.querySelector(s);
   const $$ = (s, r = document) => [...r.querySelectorAll(s)];
   const esc = s => String(s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
-  const rub = n => n.toLocaleString('ru-RU').replace(/ /g, ' ') + ' ₽';
+  const rub = n => n === 0 ? 'Бесплатно' : n.toLocaleString('ru-RU').replace(/ /g, ' ') + ' ₽';
   const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
   // Телефон и планшет: без анимаций появления. Компьютер: плавная прокрутка колёсиком
   const touch = matchMedia('(hover: none), (pointer: coarse), (max-width: 900px)').matches;
@@ -76,7 +76,7 @@
   // Каталог
   const shelf = $('.shelf');
   if (shelf) {
-    shelf.innerHTML = S.COURSES.map(c => {
+    const card = c => {
       const size = (c.cover && c.cover.size) || 'std', tone = (c.cover && c.cover.tone) || 'paper';
       return `<a class="prod prod--${size}" data-kind="${c.kind}" href="course.html?id=${encodeURIComponent(c.id)}">
         <div class="cover tone-${tone}${c.photo ? ' has-photo' : ''}">
@@ -92,18 +92,11 @@
           <div class="prod__foot"><span class="price">${c.priceFrom ? '<small>от </small>' : ''}${rub(c.price)}</span><span class="prod__go">Смотреть курс <i data-lucide="arrow-right"></i></span></div>
         </div>
       </a>`;
-    }).join('');
-
-    const kinds = $('.kinds');
-    const count = k => k === 'all' ? S.COURSES.length : S.COURSES.filter(c => c.kind === k).length;
-    kinds.innerHTML = S.KINDS.filter(k => count(k.id)).map((k, i) => `<button class="kind" role="tab" aria-selected="${i === 0}" data-kind="${k.id}">${esc(k.title)}<sup>${count(k.id)}</sup></button>`).join('');
-    kinds.addEventListener('click', ev => {
-      const b = ev.target.closest('.kind'); if (!b) return;
-      $$('.kind', kinds).forEach(x => x.setAttribute('aria-selected', x === b));
-      const k = b.dataset.kind;
-      shelf.classList.toggle('filtered', k !== 'all');
-      $$('.prod', shelf).forEach(p => p.classList.toggle('hide', k !== 'all' && p.dataset.kind !== k));
-    });
+    };
+    const byId = id => S.COURSES.find(c => c.id === id);
+    shelf.innerHTML = S.SECTIONS.map(g => `<div class="shelf__sec" id="sec-${g.id}">
+      <div class="shelf__head rv"><h3>${esc(g.title)}</h3><p>${esc(g.text)}</p></div>
+      <div class="shelf__grid">${g.ids.map(byId).filter(Boolean).map(card).join('')}</div></div>`).join('');
 
     const B = S.BUNDLE, inc = B.includes.map(id => S.COURSES.find(c => c.id === id)).filter(Boolean);
     const sum = inc.reduce((a, c) => a + c.price, 0);
@@ -114,7 +107,8 @@
     const P = S.PERSONAL;
     $('#personal').innerHTML = `<h3>${esc(P.title)}</h3><p>${esc(P.text)}</p>
       <div class="deal__foot"><span class="price">${rub(P.price)} <small>${esc(P.unit)}</small></span>
-      <a class="btn btn--line" href="${esc(buy(P))}" target="_blank" rel="noopener">Записаться на консультацию</a></div>`;
+      <a class="btn btn--line" href="${esc(buy(P))}" target="_blank" rel="noopener">Записаться на консультацию</a></div>
+      <p class="deal__tip"><i data-lucide="sparkles"></i>Совет: берите курс и одну консультацию. На созвоне доделаем то, что не получилось самому.</p>`;
   }
 
   // Что умеет ИИ
