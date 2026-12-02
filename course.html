@@ -8,8 +8,8 @@
   <meta name="theme-color" content="#F3F2ED">
   <link rel="icon" href="assets/img/logo-mark.svg" type="image/svg+xml">
   <link rel="preload" href="assets/fonts/Manrope-800-cyrillic.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="assets/css/fonts.css?v=30">
-  <link rel="stylesheet" href="assets/css/styles.css?v=30">
+  <link rel="stylesheet" href="assets/css/fonts.css?v=31">
+  <link rel="stylesheet" href="assets/css/styles.css?v=31">
   <style>
     .cp { padding: 116px 0 clamp(80px, 9vw, 120px) }
     .cp__crumbs { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; font-size: 14px; color: var(--muted); margin-bottom: 28px }
@@ -144,7 +144,7 @@
 
 <div class="buybar" id="buybar"></div>
 
-<script src="assets/js/data.js?v=30"></script>
+<script src="assets/js/data.js?v=31"></script>
 <script>
 (function () {
   const S = window.SITE, root = document.getElementById('cp');
@@ -187,7 +187,7 @@
   const more = sameSec.concat(S.COURSES.filter(x => x.id !== c.id && x.id !== 'free-start' && !sameSec.includes(x))).slice(0, 2);
   const P = S.PERSONAL, B = S.BUNDLE;
   const btns = c.free
-    ? `<a class="btn btn--lime" href="${esc(c.file)}" download>${ico('down')}Скачать PDF бесплатно</a><a class="btn btn--ghost" href="${esc(buyUrl)}" target="_blank" rel="noopener">${ico('tg')}Получить в Telegram</a>`
+    ? `<a class="btn btn--lime" href="${esc(buyUrl)}" target="_blank" rel="noopener">${ico('tg')}Получить бесплатно в Telegram</a><a class="btn btn--ghost" href="${esc(S.CONTACTS.order)}" target="_blank" rel="noopener">Задать вопрос</a>`
     : `<a class="btn btn--lime" href="${esc(buyUrl)}" target="_blank" rel="noopener">${ico('tg')}Купить в Telegram</a><a class="btn btn--ghost" href="${esc(S.CONTACTS.order)}" target="_blank" rel="noopener">Задать вопрос</a>`;
   const progItem = l => { const m = l.match(/^(Пошагово|Как сделать идеально):\s*(.*)$/); return m ? `<li><span><em>${m[1] === 'Пошагово' ? 'Пошагово' : 'На максимум'}</em>${esc(m[2])}</span></li>` : `<li><span>${esc(l)}</span></li>`; };
 
@@ -200,7 +200,7 @@
         <p class="cp__lead">${esc(c.short)}</p>
         <dl class="cp__meta"><div><dt>Для кого</dt><dd>${esc(c.forWhom)}</dd></div><div><dt>Формат</dt><dd>${esc(c.format)}</dd></div><div><dt>Объём</dt><dd>${esc(c.duration || '')}${c.program ? `, ${c.program.length} глав` : ''}</dd></div></dl>
         <div class="cp__buy"><span class="price">${c.priceFrom ? '<small>от </small>' : ''}${rub(c.price)}</span><div class="cp__btns">${btns}</div></div>
-        <p class="cp__note">${c.free ? 'Курс бесплатный: скачайте PDF здесь или получите его вместе с краткой версией в Telegram-боте @ii_prostoBot.' : 'Курс откроется в нашем Telegram-боте @ii_prostoBot. Оплата картой через ЮMoney, материалы бот пришлёт сразу после оплаты.'}</p>
+        <p class="cp__note">${c.free ? 'Курс бесплатный: бот @ii_prostoBot сразу пришлёт полный учебник и краткую версию.' : 'Курс откроется в нашем Telegram-боте @ii_prostoBot. Оплата картой через ЮMoney, материалы бот пришлёт сразу после оплаты.'}</p>
       </div>
       <div class="cp__vis"><span class="cp__sticker">${c.free ? '0 ₽' : 'PDF<br>+ кратко'}</span>${book(c, true)}</div>
     </section>
@@ -229,7 +229,7 @@
 
   // Кнопка покупки внизу на телефоне, когда основная ушла с экрана
   const bar = $('#buybar');
-  bar.innerHTML = `<span class="price">${rub(c.price)}</span>${c.free ? `<a class="btn btn--lime btn--sm" href="${esc(c.file)}" download>${ico('down')}Скачать PDF</a>` : `<a class="btn btn--lime btn--sm" href="${esc(buyUrl)}" target="_blank" rel="noopener">${ico('tg')}Купить в Telegram</a>`}`;
+  bar.innerHTML = `<span class="price">${rub(c.price)}</span>${c.free ? `<a class="btn btn--lime btn--sm" href="${esc(buyUrl)}" target="_blank" rel="noopener">${ico('tg')}Получить бесплатно</a>` : `<a class="btn btn--lime btn--sm" href="${esc(buyUrl)}" target="_blank" rel="noopener">${ico('tg')}Купить в Telegram</a>`}`;
   new IntersectionObserver(([e]) => bar.classList.toggle('show', !e.isIntersecting && e.boundingClientRect.top < 0)).observe($('.cp__btns'));
 })();
 </script>

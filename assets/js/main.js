@@ -198,7 +198,7 @@
         <p>${esc(F.short)}</p>
         <ul class="free__list">${F.learn.map(l => `<li>${ico('check')}${esc(l)}</li>`).join('')}</ul>
         <div class="free__cta">
-          <a class="btn btn--lime" href="${esc(F.file)}" download>${ico('down')}Скачать PDF бесплатно</a>
+          <a class="btn btn--lime" href="${esc(F.checkoutUrl)}" target="_blank" rel="noopener">${ico('tg')}Получить бесплатно в Telegram</a>
           <a class="btn btn--glass" href="course.html?id=free-start">Подробнее о курсе</a>
         </div>
       </div>
