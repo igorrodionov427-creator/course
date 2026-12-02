@@ -8,8 +8,8 @@
   <meta name="theme-color" content="#F3F2ED">
   <link rel="icon" href="assets/img/logo-mark.svg" type="image/svg+xml">
   <link rel="preload" href="assets/fonts/Manrope-800-cyrillic.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="assets/css/fonts.css?v=35">
-  <link rel="stylesheet" href="assets/css/styles.css?v=35">
+  <link rel="stylesheet" href="assets/css/fonts.css?v=38">
+  <link rel="stylesheet" href="assets/css/styles.css?v=38">
   <style>
     .cp { padding: 116px 0 clamp(80px, 9vw, 120px) }
     .cp__crumbs { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; font-size: 14px; color: var(--muted); margin-bottom: 28px }
@@ -145,8 +145,8 @@
 <div class="buybar" id="buybar"></div>
 
 <script src="assets/js/lenis.min.js"></script>
-<script src="assets/js/smooth.js?v=35"></script>
-<script src="assets/js/data.js?v=35"></script>
+<script src="assets/js/smooth.js?v=38"></script>
+<script src="assets/js/data.js?v=38"></script>
 <script>
 (function () {
   const S = window.SITE, root = document.getElementById('cp');
@@ -204,7 +204,7 @@
         <div class="cp__buy"><span class="price">${c.priceFrom ? '<small>от </small>' : ''}${rub(c.price)}</span><div class="cp__btns">${btns}</div></div>
         <p class="cp__note">${c.free ? 'Курс бесплатный: бот @ii_prostoBot сразу пришлёт полный учебник и краткую версию.' : 'Курс откроется в нашем Telegram-боте @ii_prostoBot. Оплата картой через ЮMoney, материалы бот пришлёт сразу после оплаты.'}</p>
       </div>
-      <div class="cp__vis"><span class="cp__sticker">${c.free ? '0 ₽' : 'PDF<br>+ кратко'}</span>${book(c, true)}</div>
+      <div class="cp__vis"><span class="cp__sticker">${c.free ? '0 ₽' : 'Видео<br>+ PDF'}</span>${book(c, true)}</div>
     </section>
 
     <section class="cp__sec"><h2>Чему вы <span class="mute">научитесь</span></h2>
@@ -223,8 +223,8 @@
     <section class="cp__sec"><div class="buy" style="margin-top:0">
       <div><span class="eyebrow">${c.free ? 'Бесплатно' : 'Покупка'}</span><h3 style="margin-top:12px">Как получить курс</h3></div>
       <ol>${c.free
-        ? '<li><b>Скачайте PDF</b>Кнопка выше, без регистрации.</li><li><b>Или откройте бота</b>Бот пришлёт курс и краткую версию.</li><li><b>Попробуйте сразу</b>Первые пять задач получатся за вечер.</li>'
-        : '<li><b>Нажмите «Купить»</b>Откроется наш бот @ii_prostoBot с этим курсом.</li><li><b>Оплатите в боте</b>Картой через ЮMoney, прямо в Telegram.</li><li><b>Получите учебник</b>Бот сразу пришлёт PDF и краткую версию.</li>'}</ol>
+        ? '<li><b>Откройте бота</b>Кнопка выше, курс бесплатный.</li><li><b>Получите курс</b>Бот сразу пришлёт видео, PDF и краткую версию.</li><li><b>Попробуйте сразу</b>Первые пять задач получатся за вечер.</li>'
+        : '<li><b>Нажмите «Купить»</b>Откроется наш бот @ii_prostoBot с этим курсом.</li><li><b>Оплатите в боте</b>Картой через ЮMoney, прямо в Telegram.</li><li><b>Получите курс</b>Бот сразу пришлёт видео, PDF и краткую версию.</li>'}</ol>
     </div></section>
 
     ${more.length ? `<section class="cp__sec"><h2>Посмотрите <span class="mute">также</span></h2><div class="cp__more">${more.map(card).join('')}</div></section>` : ''}`;

@@ -7,7 +7,8 @@
   const rub = n => n === 0 ? 'Бесплатно' : n.toLocaleString('ru-RU').replace(/\s/g, ' ') + ' ₽';
   const ico = (n, cls = '') => `<svg class="i ${cls}"><use href="#i-${n}"/></svg>`;
   const html = document.documentElement;
-  const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  // Анимации показываем всегда: в Windows с выключенными «эффектами анимации» браузер просит их убрать, а сайт без них выглядит мёртвым
+  const reduce = false;
   const touch = matchMedia('(hover: none), (pointer: coarse)').matches;
   if (reduce) html.classList.add('reduce');
   const byId = id => S.COURSES.find(c => c.id === id);
