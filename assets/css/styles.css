@@ -769,3 +769,10 @@ main { counter-reset: sec }
 .works .sec__head { border-top-color: rgba(243, 242, 237, .16) }
 .works .sec__head .eyebrow { color: var(--on-dark-2) }
 .works .sec__head .eyebrow::before { color: var(--on-dark); border-right-color: rgba(243, 242, 237, .2) }
+/* Уведомление о cookies */
+.ck { position: fixed; left: 20px; bottom: 20px; z-index: 70; max-width: 440px; display: flex; gap: 16px; align-items: center; padding: 16px 16px 16px 20px; border-radius: 16px 16px 16px var(--r-cut); background: var(--card); box-shadow: 0 0 0 1px var(--line-2), 0 18px 40px -24px rgba(15, 16, 18, .4); transform: translateY(16px); opacity: 0; transition: transform .4s var(--ease), opacity .4s var(--ease) }
+.ck.show { transform: none; opacity: 1 }
+.ck p { font-size: 13.5px; line-height: 1.45; color: var(--ink-2) }
+.ck a { text-decoration: underline; text-underline-offset: 2px; color: var(--ink) }
+.ck .btn { flex: none; --bh: 42px; padding: 0 18px }
+@media (max-width: 720px) { .ck { left: 12px; right: 12px; bottom: 78px; max-width: none } }
