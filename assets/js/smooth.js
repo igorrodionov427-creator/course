@@ -7,7 +7,7 @@
   const offFor = id => (id.startsWith('#sec-') ? -170 : -84);
   let lenis = null;
   if (window.Lenis && fine) {
-    lenis = new Lenis({ lerp: 0.1, wheelMultiplier: 1.2, smoothWheel: true, anchors: false });
+    lenis = new Lenis({ lerp: 0.15, wheelMultiplier: 1.3, smoothWheel: true, anchors: false });
     const raf = t => { lenis.raf(t); requestAnimationFrame(raf); };
     requestAnimationFrame(raf);
   }
@@ -15,7 +15,7 @@
   window.smoothTo = (target, id) => {
     const top = target === 0;
     const off = top ? 0 : offFor(id || '');
-    if (lenis) lenis.scrollTo(top ? 0 : target, { offset: off, duration: 1, easing: ease });
+    if (lenis) lenis.scrollTo(top ? 0 : target, { offset: off, duration: .75, easing: ease });
     else scrollTo({ top: top ? 0 : target.getBoundingClientRect().top + scrollY + off, behavior: 'smooth' });
   };
   // На страницах без main.js (страница курса) сами обрабатываем ссылки-якоря

@@ -573,18 +573,8 @@ main { counter-reset: sec }
 .dock.show { transform: none; opacity: 1 }
 .dock:hover { background: #26272B }
 
-/* Появление при прокрутке */
-.rv { opacity: 0; transform: translateY(28px); transition: opacity .9s var(--ease) var(--d, 0s), transform .9s var(--ease) var(--d, 0s) }
-.rv.in { opacity: 1; transform: none }
-.no-anim .rv, .reduce .rv { opacity: 1; transform: none; transition: none }
-.ln > span { transform: translateY(105%); transition: transform 1.1s var(--ease) var(--d, 0s) }
-.ready .ln > span, .no-anim .ln > span, .reduce .ln > span { transform: none }
-.hero h1 .hl { --hl: 0 }
-.ready .hero h1 .hl, .reduce .hero h1 .hl { --hl: 1 }
-.hero__in > * { opacity: 0; transform: translateY(16px); transition: opacity .9s var(--ease) var(--d, .3s), transform .9s var(--ease) var(--d, .3s) }
-.ready .hero__in > *, .reduce .hero__in > * { opacity: 1; transform: none }
-.stage .st__pop { opacity: 0; transform: translateY(30px) scale(.96); transition: opacity 1s var(--ease) var(--d, .4s), transform 1.1s var(--ease) var(--d, .4s) }
-.ready .stage .st__pop, .reduce .stage .st__pop { opacity: 1; transform: none }
+/* Блоки появляются сразу, без анимации появления */
+.hero h1 .hl { --hl: 1 }
 
 /* ===== АДАПТИВ ===== */
 @media (max-width: 1180px) {
@@ -776,3 +766,6 @@ main { counter-reset: sec }
   .incl li + li { border-top: 1px solid var(--line) }
   .incl__k { padding-bottom: 4px !important }
 }
+.works .sec__head { border-top-color: rgba(243, 242, 237, .16) }
+.works .sec__head .eyebrow { color: var(--on-dark-2) }
+.works .sec__head .eyebrow::before { color: var(--on-dark); border-right-color: rgba(243, 242, 237, .2) }
