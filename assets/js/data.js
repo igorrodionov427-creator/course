@@ -24,7 +24,7 @@ window.SITE = {
   CONTACTS: {
     bot: 'https://t.me/ii_prostoBot',         // бот продаж: курс открывается по ?start=c_<id курса>
     order: 'https://t.me/rydr3',              // личные вопросы и запись на консультацию
-    telegram: '',                             // TODO: ссылка на канал (пусто = ссылка скрыта)
+    telegram: 'https://t.me/ii_prosto_tgk',     // канал
     vk: '',                                   // TODO: ссылка ВКонтакте (пусто = скрыта)
     tiktok: 'https://www.tiktok.com/@ii_na_prostom',
     instagram: 'https://www.instagram.com/ii_prosto.ru/',
@@ -327,6 +327,14 @@ window.SITE = {
     price: 2500,
     unit: 'за час',
     checkoutUrl: 'https://t.me/rydr3',
+  },
+
+  CUSTOM: {
+    title: 'Курс под вашу задачу',
+    text: 'Нужен учебник именно под ваш бизнес или профессию? Соберём персональный курс: разберём ваши процессы, подберём нейросети и распишем по шагам, что и где нажимать. Можно для вас лично или для команды.',
+    points: ['Под вашу нишу и ваши задачи', 'Видео, PDF и готовые запросы', 'Для себя, команды или родителей'],
+    price: 'Цена по договорённости',
+    checkoutUrl: 'https://t.me/ii_prostoBot?start=custom',
   },
 
   /* Примеры задач для блока «ИИ уже может больше». ask — что пишет человек, answer — что отвечает нейросеть */

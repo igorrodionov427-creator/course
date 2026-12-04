@@ -14,8 +14,8 @@
   <link rel="icon" href="assets/img/logo-mark.svg" type="image/svg+xml">
   <link rel="preload" href="assets/fonts/Manrope-800-cyrillic.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="assets/fonts/Inter-400-cyrillic.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="assets/css/fonts.css?v=41">
-  <link rel="stylesheet" href="assets/css/styles.css?v=41">
+  <link rel="stylesheet" href="assets/css/fonts.css?v=45">
+  <link rel="stylesheet" href="assets/css/styles.css?v=45">
   <script>document.documentElement.classList.add('js')</script>
 </head>
 <body>
@@ -51,9 +51,9 @@
   <div class="hdr__in">
     <a class="logo" href="#top" aria-label="ИИ просто, на главную"><span class="logo__mark" aria-hidden="true">ИИ</span>просто</a>
     <nav class="nav" aria-label="Основное меню">
+      <a href="#catalog">Курсы</a>
       <a href="#skills">Возможности</a>
       <a href="#for-whom">Для кого</a>
-      <a href="#catalog">Курсы</a>
       <a href="#works">Работы</a>
       <a href="#how">Как учимся</a>
       <a href="#faq">Вопросы</a>
@@ -64,7 +64,7 @@
   </div>
 </header>
 <nav class="mnav" id="mnav" aria-label="Мобильное меню">
-  <a href="#skills">Возможности</a><a href="#for-whom">Для кого</a><a href="#catalog">Курсы</a><a href="#works">Работы</a><a href="#how">Как учимся</a><a href="#faq">Вопросы</a>
+  <a href="#catalog">Курсы</a><a href="#skills">Возможности</a><a href="#for-whom">Для кого</a><a href="#works">Работы</a><a href="#how">Как учимся</a><a href="#faq">Вопросы</a>
   <a class="btn btn--dark" href="https://t.me/ii_prostoBot" target="_blank" rel="noopener" data-contact="bot"><svg class="i"><use href="#i-tg"/></svg>Купить курс в Telegram</a>
 </nav>
 
@@ -123,8 +123,33 @@
   <p class="tools__cap">Сервисы, с которыми вы научитесь работать</p>
 </section>
 
-<!-- 2. ВОЗМОЖНОСТИ ИИ -->
-<section class="sec" id="skills" aria-labelledby="skills-title">
+<!-- 2. КАТАЛОГ -->
+<section class="sec" id="catalog" aria-labelledby="catalog-title">
+  <div class="wrap">
+    <div class="sec__head">
+      <span class="eyebrow rv">Каталог</span>
+      <h2 class="h2 rv" id="catalog-title">17 курсов, <span class="mute">разложенных по шагам</span></h2>
+      <p class="lead rv">Начните с бесплатного курса, а дальше берите то, что нужно под вашу задачу. К любому курсу можно добавить консультацию.</p>
+    </div>
+    <ul class="incl rv" aria-label="Что входит в каждый курс">
+      <li class="incl__k">В каждом курсе</li>
+      <li><span><svg class="i"><use href="#i-cam"/></svg></span><b>Видеоуроки</b>всё показано на экране</li>
+      <li><span><svg class="i"><use href="#i-book"/></svg></span><b>Полный учебник PDF</b>пошагово, с готовыми запросами</li>
+      <li><span><svg class="i"><use href="#i-copy"/></svg></span><b>Краткая версия</b>5–7 страниц под рукой</li>
+    </ul>
+    <nav class="cat__nav" aria-label="Разделы каталога"></nav>
+    <article class="free rv" id="free"></article>
+    <div class="shelf" aria-live="polite"></div>
+    <div class="deals">
+      <article class="deal deal--bundle rv" id="bundle"></article>
+      <article class="deal deal--personal rv" id="personal"></article>
+      <article class="deal deal--custom rv" id="custom"></article>
+    </div>
+  </div>
+</section>
+
+<!-- 3. ВОЗМОЖНОСТИ ИИ -->
+<section class="sec" id="skills" aria-labelledby="skills-title" style="padding-top:0">
   <div class="wrap">
     <div class="sec__head">
       <span class="eyebrow rv">Возможности</span>
@@ -202,13 +227,13 @@
     </div>
 
     <details class="topics rv">
-      <summary><span>Полный список тем, которым учим<small>13 направлений: от писем до безопасности</small></span><span class="pm" aria-hidden="true"></span></summary>
+      <summary><span class="topics__ico" aria-hidden="true"><svg class="i"><use href="#i-book"/></svg></span><span class="topics__t">Полный список тем, которым учим<small>13 направлений: от писем до безопасности. Нажмите, чтобы раскрыть</small></span><span class="pm" aria-hidden="true"></span></summary>
       <ol class="topics__grid"></ol>
     </details>
   </div>
 </section>
 
-<!-- 3. ДЛЯ КОГО -->
+<!-- 4. ДЛЯ КОГО -->
 <section class="sec" id="for-whom" aria-labelledby="who-title" style="padding-top:0">
   <div class="wrap">
     <div class="sec__head">
@@ -218,24 +243,6 @@
     </div>
     <div class="who__tabs rv" role="tablist" aria-label="Для кого курсы"></div>
     <div class="who__panel rv" role="tabpanel" aria-live="polite"></div>
-  </div>
-</section>
-
-<!-- 4. КАТАЛОГ -->
-<section class="sec" id="catalog" aria-labelledby="catalog-title" style="padding-top:0">
-  <div class="wrap">
-    <div class="sec__head">
-      <span class="eyebrow rv">Каталог</span>
-      <h2 class="h2 rv" id="catalog-title">17 курсов, <span class="mute">разложенных по шагам</span></h2>
-      <p class="lead rv">Начните с бесплатного курса, а дальше берите то, что нужно под вашу задачу. К любому курсу можно добавить консультацию.</p>
-    </div>
-    <nav class="cat__nav" aria-label="Разделы каталога"></nav>
-    <article class="free rv" id="free"></article>
-    <div class="shelf" aria-live="polite"></div>
-    <div class="deals">
-      <article class="deal deal--bundle rv" id="bundle"></article>
-      <article class="deal deal--personal rv" id="personal"></article>
-    </div>
   </div>
 </section>
 
@@ -385,7 +392,8 @@
       </div>
       <div class="ftr__col"><b>Обучение</b><a href="#skills">Что умеет ИИ</a><a href="#for-whom">Для кого</a><a href="#how">Как учимся</a><a href="#works">Работы</a><a href="#faq">Вопросы</a></div>
       <div class="ftr__col"><b>Курсы</b><a href="#sec-start">С чего начать</a><a href="#sec-work">Работа и бизнес</a><a href="#sec-create">Творчество</a><a href="#sec-pro">Продвинутым</a><a href="course.html?id=free-start">Бесплатный курс</a></div>
-      <div class="ftr__col"><b>Связь</b><a href="#" data-contact="bot">Купить курс в боте</a><a href="#" data-contact="order">Telegram: @rydr3</a><a href="#" data-contact="phone"></a><a href="#" data-contact="whatsapp">WhatsApp</a><a href="#" data-contact="max">MAX</a><a href="#" data-contact="email"></a><a href="#" data-contact="telegram">Telegram-канал</a><a href="#" data-contact="vk">ВКонтакте</a><a href="#" data-contact="tiktok">TikTok</a><a href="#" data-contact="instagram">Instagram</a><a href="#" data-contact="youtube">YouTube</a><a href="#" data-contact="dzen">Дзен</a></div>
+      <div class="ftr__col"><b>Связь</b><a href="#" data-contact="bot">Купить курс в боте</a><a href="#" data-contact="order">Telegram: @rydr3</a><a href="#" data-contact="phone"></a><a href="#" data-contact="whatsapp">WhatsApp</a><a href="#" data-contact="max">MAX</a><a href="#" data-contact="email"></a></div>
+      <div class="ftr__col"><b>Соцсети</b><a href="#" data-contact="telegram">Telegram-канал</a><a href="#" data-contact="vk">ВКонтакте</a><a href="#" data-contact="tiktok">TikTok</a><a href="#" data-contact="instagram">Instagram</a><a href="#" data-contact="youtube">YouTube</a><a href="#" data-contact="dzen">Дзен</a></div>
       <div class="ftr__col"><b>Документы</b><a href="privacy.html">Политика конфиденциальности</a><a href="oferta.html">Публичная оферта</a></div>
     </div>
     <div class="ftr__word" aria-hidden="true">ИИ <span>просто</span></div>
@@ -398,8 +406,8 @@
 <a class="dock" href="https://t.me/ii_prostoBot" target="_blank" rel="noopener" data-contact="bot" aria-label="Открыть бота «ИИ просто» в Telegram"><span class="tgc"><svg class="i"><use href="#i-tg"/></svg></span>Купить в Telegram</a>
 
 <script src="assets/js/lenis.min.js"></script>
-<script src="assets/js/smooth.js?v=41"></script>
-<script src="assets/js/data.js?v=41"></script>
-<script src="assets/js/main.js?v=41"></script>
+<script src="assets/js/smooth.js?v=45"></script>
+<script src="assets/js/data.js?v=45"></script>
+<script src="assets/js/main.js?v=45"></script>
 </body>
 </html>

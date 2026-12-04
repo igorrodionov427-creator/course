@@ -210,6 +210,11 @@
       <p class="deal__tip">${ico('spark')}Совет: берите курс и одну консультацию. На созвоне доделаем то, что не получилось самому.</p>
       <div class="deal__foot"><span class="price">${rub(P.price)} <small>${esc(P.unit)}</small></span>
       <a class="btn btn--dark" href="${esc(P.checkoutUrl || S.CONTACTS.order)}" target="_blank" rel="noopener">Записаться</a></div>`;
+    const C = S.CUSTOM, ce = $('#custom');
+    if (C && ce) ce.innerHTML = `<div class="custom__l"><span class="pill pill--lime" style="align-self:flex-start">${ico('spark')}Индивидуально</span><h3>${esc(C.title)}</h3><p>${esc(C.text)}</p></div>
+      <div class="custom__r"><ul class="custom__list">${C.points.map(x => `<li>${ico('check')}${esc(x)}</li>`).join('')}</ul>
+      <div class="deal__foot"><span class="price">${esc(C.price)}</span>
+      <a class="btn btn--lime" href="${esc(C.checkoutUrl || S.CONTACTS.bot)}" target="_blank" rel="noopener">${ico('tg')}Обсудить в боте</a></div></div>`;
   }
 
   // ===== Работы: фильтр =====
