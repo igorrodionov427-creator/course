@@ -56,7 +56,7 @@ window.SITE = {
   COURSES: [
     {
       id: 'free-start', kind: 'mini', topic: 'Бесплатно',
-      photo: 'assets/img/courses/free-start.webp?v=2',
+      photo: 'assets/img/courses/free-start.webp?v=10',
       cover: { tone: 'graphite', size: 'std' },
       title: 'Что умеют нейросети',
       short: 'Бесплатный вводный курс: тексты, картинки, видео, голос, сайты, агенты и автоматизация на реальных примерах. Плюс первые шаги за вечер.',
@@ -72,7 +72,7 @@ window.SITE = {
     },
     {
       id: 'neuro-start', kind: 'course', topic: 'Основы',
-      photo: 'assets/img/courses/neuro-start.webp?v=6',
+      photo: 'assets/img/courses/neuro-start.webp?v=10',
       cover: { tone: 'graphite', size: 'std' },
       badge: 'Начните отсюда',
       title: 'Нейросети с нуля',
@@ -88,7 +88,7 @@ window.SITE = {
     },
     {
       id: 'chat-assistants', kind: 'course', topic: 'ChatGPT',
-      photo: 'assets/img/courses/chat-assistants.webp?v=6',
+      photo: 'assets/img/courses/chat-assistants.webp?v=10',
       cover: { tone: 'paper', size: 'std' },
       title: 'ChatGPT: личный помощник на каждый день',
       short: 'Настроите помощника под себя: письма, документы, файлы, планы и свои ассистенты с инструкциями.',
@@ -103,7 +103,7 @@ window.SITE = {
     },
     {
       id: 'images', kind: 'course', topic: 'Изображения',
-      photo: 'assets/img/courses/images.webp?v=6',
+      photo: 'assets/img/courses/images.webp?v=10',
       cover: { tone: 'taupe', size: 'std' },
       title: 'Нейросети для создания изображений',
       short: 'Открытки, обложки, иллюстрации и правка фото по описанию. Плюс схемы и инфографика кодом.',
@@ -133,7 +133,7 @@ window.SITE = {
     },
     {
       id: 'work', kind: 'course', topic: 'Работа',
-      photo: 'assets/img/courses/work.webp?v=6',
+      photo: 'assets/img/courses/work.webp?v=10',
       cover: { tone: 'paper', size: 'std' },
       title: 'ИИ для работы и продуктивности',
       short: 'Почта, отчёты, таблицы, совещания и планирование: забираем рутину и освобождаем часы в неделю.',
@@ -148,7 +148,7 @@ window.SITE = {
     },
     {
       id: 'business-intensive', kind: 'course', topic: 'Бизнес',
-      photo: 'assets/img/courses/business-intensive.webp?v=5',
+      photo: 'assets/img/courses/business-intensive.webp?v=10',
       cover: { tone: 'graphite', size: 'std' },
       title: 'Нейросети для бизнеса и заработка',
       short: 'Идеи, клиенты, конкуренты, маркетинг, продажи и сервис. Готовые сценарии для малого бизнеса и честно о заработке на ИИ.',
@@ -178,7 +178,7 @@ window.SITE = {
     },
     {
       id: 'photoshoot', kind: 'master', topic: 'Фото',
-      photo: 'assets/img/courses/photoshoot.webp?v=6',
+      photo: 'assets/img/courses/photoshoot.webp?v=10',
       cover: { tone: 'cream', size: 'std' },
       title: 'ИИ-фотосессия',
       short: 'Деловой портрет, смена фона и образа, аватары из ваших фото. И так, чтобы на результате были вы.',
@@ -193,7 +193,7 @@ window.SITE = {
     },
     {
       id: 'presentations', kind: 'mini', topic: 'Презентации',
-      photo: 'assets/img/courses/presentations.webp?v=6',
+      photo: 'assets/img/courses/presentations.webp?v=10',
       cover: { tone: 'paper', size: 'std' },
       title: 'Презентации за 30 минут',
       short: 'Структура, текст, слайды автоматически, схемы и подготовка к выступлению.',
@@ -223,7 +223,7 @@ window.SITE = {
     },
     {
       id: 'everyday-mini', kind: 'mini', topic: 'Жизнь',
-      photo: 'assets/img/courses/everyday-mini.webp?v=6',
+      photo: 'assets/img/courses/everyday-mini.webp?v=10',
       cover: { tone: 'cream', size: 'std' },
       title: 'Умная организация жизни',
       short: 'Цели, неделя, меню, бюджет, здоровье и поездки. Нейросеть как личный секретарь.',
@@ -238,7 +238,7 @@ window.SITE = {
     },
     {
       id: 'prompts', kind: 'mini', topic: 'Продвинутым',
-      photo: 'assets/img/courses/prompts.webp?v=5',
+      photo: 'assets/img/courses/prompts.webp?v=10',
       cover: { tone: 'taupe', size: 'std' },
       title: 'Искусство промптов',
       short: 'Продвинутые запросы: примеры, ограничения, цепочки, самопроверка и своя библиотека шаблонов.',
@@ -283,7 +283,7 @@ window.SITE = {
     },
     {
       id: 'automation', kind: 'mini', topic: 'Автоматизация',
-      photo: 'assets/img/courses/automation.webp?v=5',
+      photo: 'assets/img/courses/automation.webp?v=10',
       cover: { tone: 'paper', size: 'std' },
       title: 'Автоматизация рутины с ИИ',
       short: 'Заявки в таблицу и Telegram, напоминания, отчёты по расписанию, разбор писем. Пусть повторяющееся делается само.',
