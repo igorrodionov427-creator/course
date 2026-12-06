@@ -27,7 +27,7 @@ window.SITE = {
     telegram: 'https://t.me/ii_prosto_tgk',     // канал
     vk: '',                                   // TODO: ссылка ВКонтакте (пусто = скрыта)
     tiktok: 'https://www.tiktok.com/@ii_na_prostom',
-    instagram: 'https://www.instagram.com/ii_prosto.ru/',
+    instagram: 'https://www.instagram.com/ii_na_prostom',
     youtube: 'https://www.youtube.com/@ii_na_prostom',
     dzen: 'https://dzen.ru/ii_na_prostom',
     email: 'igor281210@gmail.com',
