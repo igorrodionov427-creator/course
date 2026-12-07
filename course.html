@@ -203,7 +203,7 @@
         <p class="cp__lead">${esc(c.short)}</p>
         <dl class="cp__meta"><div><dt>Для кого</dt><dd>${esc(c.forWhom)}</dd></div><div><dt>Формат</dt><dd>${esc(c.format)}</dd></div><div><dt>Объём</dt><dd>${esc(c.duration || '')}${c.program ? `, ${c.program.length} глав` : ''}</dd></div></dl>
         <div class="cp__buy"><span class="price">${c.priceFrom ? '<small>от </small>' : ''}${rub(c.price)}</span><div class="cp__btns">${btns}</div></div>
-        <p class="cp__note">${c.free ? 'Курс бесплатный: бот @ii_prostoBot сразу пришлёт полный учебник и краткую версию.' : 'Курс откроется в нашем Telegram-боте @ii_prostoBot. Оплата картой через ЮMoney, материалы бот пришлёт сразу после оплаты.'}</p>
+        <p class="cp__note">${c.free ? 'Курс бесплатный: бот @ii_prostoBot сразу пришлёт полный учебник и краткую версию.' : 'Курс откроется в нашем Telegram-боте @ii_prostoBot. Оплата картой или по СБП через ЮKassa, материалы бот пришлёт сразу после оплаты.'}</p>
       </div>
       <div class="cp__vis"><span class="cp__sticker">${c.free ? '0 ₽' : 'PDF<br>учебник'}</span>${book(c, true)}</div>
     </section>
@@ -225,7 +225,7 @@
       <div><span class="eyebrow">${c.free ? 'Бесплатно' : 'Покупка'}</span><h3 style="margin-top:12px">Как получить курс</h3></div>
       <ol>${c.free
         ? '<li><b>Откройте бота</b>Кнопка выше, курс бесплатный.</li><li><b>Получите курс</b>Бот сразу пришлёт видео, PDF и краткую версию.</li><li><b>Попробуйте сразу</b>Первые пять задач получатся за вечер.</li>'
-        : '<li><b>Нажмите «Купить»</b>Откроется наш бот @ii_prostoBot с этим курсом.</li><li><b>Оплатите в боте</b>Картой через ЮMoney, прямо в Telegram.</li><li><b>Получите курс</b>Бот сразу пришлёт все материалы курса.</li>'}</ol>
+        : '<li><b>Нажмите «Купить»</b>Откроется наш бот @ii_prostoBot с этим курсом.</li><li><b>Оплатите в боте</b>Картой или по СБП через ЮKassa.</li><li><b>Получите курс</b>Бот сразу пришлёт все материалы курса.</li>'}</ol>
     </div></section>
 
     ${more.length ? `<section class="cp__sec"><h2>Посмотрите <span class="mute">также</span></h2><div class="cp__more">${more.map(card).join('')}</div></section>` : ''}`;
