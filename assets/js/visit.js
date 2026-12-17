@@ -1,5 +1,5 @@
 /* Уведомление владельцу о просмотре страницы (Telegram через Cloudflare Worker).
-   Ничего не хранит в браузере (без cookie/localStorage), IP не передаёт.
+   Ничего не хранит в браузере (без cookie/localStorage). IP сам скрипт не отправляет: его видит Worker из заголовков Cloudflare.
    Работает только на ii-prosto.ru; для проверки — добавить ?visit-test к адресу. */
 (function () {
   var ENDPOINT = 'https://ii-prosto-visit.igorrodionov427.workers.dev/';
